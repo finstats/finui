@@ -1,0 +1,14 @@
+# FinUI's files for a server written in Rust (rust/lib.rs). FinStats depends on it by commit:
+#   finui = { git = "https://github.com/finstats/finui", rev = "<commit>" }
+[package]
+name = "finui"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "FinUI, FinStats' component library: its modules, styles and looks, held in the binary"
+repository = "https://github.com/finstats/finui"
+publish = false
+build = "rust/build.rs"
+
+[lib]
+path = "rust/lib.rs"

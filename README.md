@@ -17,8 +17,8 @@ The documentation (what FinUI is, FinUI create, using it, the icons that move, t
 **[finstats.no/finui](https://finstats.no/finui/)**. Each component also documents itself, in the
 `meta` its module exports.
 
-FinUI's components are developed inside FinStats (`web/assets/finui`) and copied here as they change; the gallery and
-FinUI create live here only. Issues and changes are welcome in either place.
+FinUI's components are developed here. FinStats is built with them as a Rust package, by commit (`Cargo.toml`, `rust/`);
+the looks in `p/` are written by `node tools/build-looks.mjs`.
 
 FinUI is free software under the [GNU General Public License v3.0](LICENSE) only, like FinStats. The bundled fonts are
 under the SIL Open Font License 1.1; their licences are in `fonts/`.
