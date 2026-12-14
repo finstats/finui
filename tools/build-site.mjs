@@ -1,11 +1,12 @@
 // The site the pages workflow publishes at https://finui.finstats.no/: the gallery and FinUI create as they are in
 // the repository, FinUI's files for the installer to fetch, finui.css (every stylesheet joined), one small file of
-// tokens for each option a preset can choose (p/<axis>/<option>.css), install.sh with the lists it needs filled in, and
+// tokens for each option a preset can choose (p/<axis>/<option>.css, build-looks.mjs), install.sh with the lists it needs filled in, and
 // every icon as a file of its own, still and animated (icons/<name>.svg, icons/animated/<name>.svg).
 // node tools/build-site.mjs <folder>
 import fs from 'node:fs';
 import path from 'node:path';
-import { tokens, faces, stylesheet } from '../create/preset.js';
+import { stylesheet } from '../create/preset.js';
+import { looks } from './build-looks.mjs';
 import { buildIcons } from './build-icons.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -23,13 +24,7 @@ export async function build(out) {
   fs.mkdirSync(out, { recursive: true });
   for (const f of ['index.html', 'logo.svg', 'mark-light.svg', 'mark-dark.svg', 'demo', 'blocks', 'create', ...library, 'fonts']) copy(f);   // every font: a preset may name any
   write('finui.css', await stylesheet(registry, async (f) => read(f)));
-  // An option's tokens alone; read in axis order, a later axis sets a token last, as tokens() lets it win.
-  presets.axes.forEach((axis, a) => axis.options.forEach((option, o) => {
-    if (!o) return;
-    const choice = presets.axes.map((_, i) => (i === a ? o : 0));
-    const set = tokens(presets, choice);
-    write(`p/${a}/${o}.css`, `/* ${axis.label}: ${option.label} */\n${faces(presets, choice)}:root {\n${set.map(([t, v]) => `  ${t}: ${v};\n`).join('')}}\n`);
-  }));
+  for (const [f, css] of looks(presets)) write(f, css);
   buildIcons(path.join(out, 'icons'));
   write('install.sh', read('tools/install.sh')
     .replace('@COUNTS@', presets.axes.map((a) => a.options.length).join(' '))
