@@ -23,6 +23,6 @@ fn main() {
 fn walk(root: &Path, dir: &str, files: &mut Vec<String>) {
     for e in std::fs::read_dir(root.join(dir)).unwrap_or_else(|e| panic!("{dir}: {e}")).flatten() {
         let name = format!("{dir}/{}", e.file_name().to_string_lossy());
-        if e.path().is_dir() { walk(root, &name, files) } else { files.push(name) }
+        if e.path().is_dir() { walk(root, &name, files) } else if !name.ends_with(".md") { files.push(name) }
     }
 }
