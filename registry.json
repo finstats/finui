@@ -784,8 +784,10 @@
       ],
       "tokens": [
         "--accent-hi",
+        "--bg",
         "--bg-2",
         "--border",
+        "--border-strong",
         "--ease",
         "--hover",
         "--mono",

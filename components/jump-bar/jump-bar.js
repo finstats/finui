@@ -76,7 +76,12 @@ export const meta = {
     ],
     render: (o) => {
       const groups = DEMO.map((g) => ({ ...g, items: g.items.map((i) => ({ ...i, mark: o.mark ? i.mark : null })) }));
-      return h('div', { class: 'fui-jump-bar__demo' }, jumpBar({ label: 'Versions', groups: o.groups ? groups : [{ items: groups.flatMap((g) => g.items) }], value: '3.1.1' }).el);
+      // In a phone's frame with its list open: what the switches change is in the list.
+      const phone = h('div', { class: 'fui-jump-bar__demo' });
+      const bar = jumpBar({ label: 'Versions', groups: o.groups ? groups : [{ items: groups.flatMap((g) => g.items) }], value: '3.1.1', into: phone });
+      phone.append(bar.el);
+      bar.open();
+      return phone;
     },
   },
 };

@@ -27,5 +27,5 @@
 .fui-jump-bar__row-mark { flex: none; font-size: 12.5px; color: var(--accent-hi); }
 .fui-jump-bar__row-note { margin-left: auto; font-size: 13px; text-align: right; color: var(--text-muted); }
 
-/* The gallery's bar, as wide as a phone's page. */
-.fui-jump-bar__demo { width: 100%; max-width: 420px; }
+/* The gallery's bar, on a phone's page with its list open. */
+.fui-jump-bar__demo { position: relative; width: 100%; max-width: 340px; height: 480px; padding: 12px; box-sizing: border-box; overflow: hidden; overflow: clip; isolation: isolate; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg); }
