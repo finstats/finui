@@ -135,3 +135,14 @@
 .blk-profile > .blk-stack { flex: 1; min-width: 0; }
 @media (max-width: 480px) { .blk-title { grid-template-columns: 72px minmax(0, 1fr); } }
 .blk-slider { width: 200px; }
+/* A phone: its screen in a frame, the page scrolling under its top bar, the jump bar kept in view. */
+.blk-phone { width: 100%; }
+.blk-phone__screen { position: relative; width: 100%; max-width: 340px; height: 560px; margin-inline: auto; box-sizing: border-box; overflow: hidden; overflow: clip; isolation: isolate; border: 1px solid var(--border-strong); border-radius: calc(var(--radius-lg) * 3); background: var(--bg); color: var(--text); }
+.blk-phone__top { display: flex; align-items: center; gap: 8px; height: 48px; box-sizing: border-box; padding: 0 12px; background: var(--bg-sunken); border-bottom: 1px solid var(--border-soft); }
+.blk-phone__page { height: calc(100% - 48px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px; }
+.blk-phone__bar { position: sticky; top: 0; z-index: 1; padding: 10px 0; background: var(--bg); }
+.blk-phone__notes { display: grid; gap: 10px; }
+.blk-phone__notes:first-child { padding-top: 12px; }
+.blk-phone__note { display: grid; gap: 6px; padding: 12px 14px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--card-shadow); font-size: 13.5px; }
+.blk-phone__version { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; font-size: 15px; color: var(--text-strong); }
+.blk-phone__version .muted { font-size: 12.5px; font-weight: 400; }

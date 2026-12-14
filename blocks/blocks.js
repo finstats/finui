@@ -49,6 +49,8 @@ import { heatmap as heatGrid } from '../components/heatmap/heatmap.js';
 import { sparkline } from '../components/sparkline/sparkline.js';
 import { barList as barRanks } from '../components/bar-list/bar-list.js';
 import { timeline as eventLine } from '../components/timeline/timeline.js';
+import { mobileNav, STYLES } from '../components/mobile-nav/mobile-nav.js';
+import { jumpBar } from '../components/jump-bar/jump-bar.js';
 
 const SERIES = [['Films', 1], ['Episodes', 2], ['Music', 3], ['Other', 4]];
 const noop = () => {};
@@ -841,13 +843,40 @@ function libraryOf(...parts) {
   return h('div', { class: 'blk-stack blk-stack--loose' }, parts.map((part) => part()));
 }
 
+// ---------------------------------------------------------------- phone: a page of an app on a phone, and getting about it
+
+const PHONE_PAGES = [['home', 'Dashboard', true], ['activity', 'Activity', true], ['library', 'Libraries', true], ['user', 'My profile', true], ['recap', 'Recap'], ['together', 'Together'], ['settings', 'Settings'], ['tag', 'Patch notes']]
+  .map(([ic, label, primary]) => ({ key: ic, href: '#', icon: ic, label, primary }));
+const PHONE_NOTES = [
+  { title: 'Quieter evenings', items: [['3.2.0', '2 May 2031', 'Reminders wait until the film is over.', 'Running now'], ['3.1.1', '11 April 2031', 'A long title no longer pushes its year away.'], ['3.1.0', '28 March 2031', 'Pick up a series where everybody left it.']] },
+  { title: 'A place for everything', items: [['3.0.0', '1 February 2031', 'Shelves of your own, in the order you like.'], ['2.9.0', '9 December 2030', 'Search finds people as well as titles.']] },
+];
+/** A phone: the app's menu in the `menu` style over its release notes, a `bar` to jump between them with, and what is
+ *  `open` in it: 'menu', 'list' or nothing. */
+function phoneOf({ menu = 'tabs', bar = true, open = null } = {}) {
+  const nav = mobileNav({ style: menu, pages: PHONE_PAGES, current: 'tag', contained: true, foot: [avatar(null, 'alice', { size: 28 }), h('strong', null, 'alice')] });
+  const notes = PHONE_NOTES.flatMap((g) => g.items).map(([version, date, line]) => h('article', { class: 'blk-phone__note', dataset: { version } },
+    h('h3', { class: 'blk-phone__version' }, h('span', { class: 'mono' }, `v${version}`), h('span', { class: 'muted' }, date)), h('p', null, line), h('p', { class: 'muted' }, 'The rest is in the notes on the server.')));
+  const page = h('div', { class: 'blk-phone__page' });
+  const phone = h('div', { class: 'blk-phone__screen' }, h('div', { class: 'blk-phone__top' }, nav.trigger, h('strong', null, 'Patch notes')), page, nav.el);
+  const jump = jumpBar({ label: 'Versions', into: phone,
+    groups: PHONE_NOTES.map((g) => ({ title: g.title, items: g.items.map(([key, note, , mark]) => ({ key, label: `v${key}`, note, mark })) })),
+    onPick: (key) => { const top = (n) => n.getBoundingClientRect().top; page.scrollTop = top(notes.find((n) => n.dataset.version === key)) - top(notes[0]); } });
+  page.append(...(bar ? [h('div', { class: 'blk-phone__bar' }, jump.el)] : []), h('div', { class: 'blk-phone__notes' }, notes));
+  page.style.paddingBottom = `${STYLES.find((st) => st.key === menu).space + 16}px`;
+  // The pages of its menu are nowhere to go.
+  phone.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
+  if (open === 'menu') nav.open(false); else if (open === 'list') jump.open();
+  return h('div', { class: 'blk-phone' }, phone);
+}
+
 const PARTS = { stackedBars, twoLines, areaOfOne, donut, rings, radar, heatmap, barList, storageBar, numbersAbove, summary, exportButton,
   whatComesOut, times, weekPlans, inWords, serverAddress, userName, names, email, password, twoStepCode, remember, service, people, file, notifySwitches, newKey,
   pictures, lineUnder, values, progress, states, unread, roles, timeline, filters, loading, empty, failed, done, question,
   colours, typeSample, buttonsRow, badgesRow, focusRow, keysRow, factsRow, playsTable, settingsPage, notFound,
   nowPlaying, titlePage, seasonEpisodes, upNext, numbersRow, weekChart, yearChart, topTitles, whenWatched, activityFeed, downloadsQueue,
   setupWizard, settingsPanel, notificationsCentre, profileHeader, codeStep, libraryFilters, titleGrid, searchResults, personPage, importDrop };
-const BUILD = { dateBlock, chartOf, formOf, listOf, stateOf, lookOf, pageOf, watchingOf, dashboardOf, accountOf, libraryOf };
+const BUILD = { dateBlock, chartOf, formOf, listOf, stateOf, lookOf, pageOf, watchingOf, dashboardOf, accountOf, libraryOf, phoneOf };
 /** An option as code says it: strings quoted, the rest as they are. */
 const lit = (opts) => { const set = Object.entries(opts).filter(([, v]) => v !== undefined); return set.length ? `{ ${set.map(([k, v]) => `${k}: ${typeof v === 'string' ? `'${v}'` : v}`).join(', ')} }` : '{}'; };
 /** A block's switches made into a call (its builder, its options, the parts that are on) which draws the block and is
@@ -970,4 +999,12 @@ export const BLOCKS = [
     playground: family(LIBRARY, 'libraryOf', 'Library'),
     preview: [{ filters: true, titles: true }, { search: true }, { person: true }, { import: true }],
     render: () => card({ title: 'Library', body: libraryOf(libraryFilters, titleGrid) }) },
+  { key: 'phone', name: 'Phone', group: 'Blocks', icon: 'phone', title: 'Phone', about: 'A phone’s screen: the app’s menu in any of its five styles, and a bar to jump about a long page with.',
+    playground: playable([
+      { key: 'menu', label: 'Menu', choices: STYLES.map((st) => [st.key, st.label]) }, { key: 'bar', label: 'Jump bar', on: true },
+      { key: 'open', label: 'Open', choices: [['nothing', 'Nothing'], ['menu', 'The menu'], ['list', 'The list']] },
+    ], (o) => ({ title: 'Phone', bare: true, fn: 'phoneOf', parts: [],
+      options: { menu: o.menu && o.menu !== 'tabs' ? o.menu : undefined, bar: o.bar ? undefined : false, open: o.open === 'menu' || (o.open === 'list' && o.bar) ? o.open : undefined } })),
+    preview: [{ menu: 'tabs', bar: true }, { menu: 'tabs', bar: true, open: 'menu' }, { menu: 'tabs', bar: true, open: 'list' }],
+    render: () => phoneOf({}) },
 ];
