@@ -100,6 +100,7 @@ const ICONS = {
   film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16"/><path d="M17 4v16"/><path d="M3 9h4"/><path d="M3 15h4"/><path d="M17 9h4"/><path d="M17 15h4"/>',
   database: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.700l1-1"/>',
+  unlink: '<path d="m11.8 6.2 1.5-1.5a4 4 0 0 1 5.7 5.7l-1.5 1.5"/><path d="m12.2 17.8-1.5 1.5A4 4 0 0 1 5 13.6l1.5-1.5"/><path d="M7.5 3.5V6"/><path d="M3.5 7.5H6"/><path d="M16.5 18v2.5"/><path d="M18 16.5h2.5"/>',
   shield: '<path d="M12 3 4.5 6v6c0 4.5 3 7.7 7.5 9 4.5-1.3 7.5-4.5 7.5-9V6z"/>',
   server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01"/><path d="M7 16.500h.01"/>',
   bookmark: '<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/>',

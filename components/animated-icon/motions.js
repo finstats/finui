@@ -56,6 +56,8 @@ export const MOTIONS = {
   database: [{ act: 'bob', dy: -1, stagger: true }],
   // The two halves part, twisting a little, and click back into each other.
   link: [{ act: 'join', parts: [0], dx: 1, dy: -1, dir: 1 }, { act: 'join', parts: [1], dx: -1, dy: 1, dir: -1 }],
+  // The two halves pull further apart, and the break sparks.
+  unlink: [{ act: 'nudge', parts: [0], dx: 1, dy: -1 }, { act: 'nudge', parts: [1], dx: -1, dy: 1 }, { act: 'blink', parts: [2, 3, 4, 5], stagger: true }],
   shield: [{ act: 'beat' }],
   server: [{ act: 'blink', parts: [2, 3], stagger: true }],
   // The ribbon is drawn up to where it hangs and unrolls down the page again, settling with a sway of its length.
