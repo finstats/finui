@@ -4,17 +4,23 @@
 // node tools/build-looks.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { tokens, faces } from '../create/preset.js';
-
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+import { faces, rootRule, tokens } from '../create/preset.ts';
+import { ROOT, isMain } from './bundle.mjs';
 
 /** [path, css] of every option there is. An option's tokens alone; read in axis order, a later axis sets a token last, as
  *  tokens() lets it win. */
-export const looks = (presets) => presets.axes.flatMap((axis, a) => axis.options.flatMap((option, o) => {
-  if (!o) return [];
-  const choice = presets.axes.map((_, i) => (i === a ? o : 0));
-  return [[`p/${a}/${o}.css`, `/* ${axis.label}: ${option.label} */\n${faces(presets, choice)}:root {\n${tokens(presets, choice).map(([t, v]) => `  ${t}: ${v};\n`).join('')}}\n`]];
-}));
+export function looks(presets) {
+  const files = [];
+  presets.axes.forEach((axis, a) => {
+    axis.options.forEach((option, o) => {
+      if (o === 0) return;
+      const choice = presets.axes.map((_, i) => (i === a ? o : 0));
+      const css = `/* ${axis.label}: ${option.label} */\n${faces(presets, choice)}${rootRule(tokens(presets, choice))}`;
+      files.push([`p/${a}/${o}.css`, css]);
+    });
+  });
+  return files;
+}
 
 const README = `# p: the options of a preset
 
@@ -25,10 +31,13 @@ one file for each of its digits: \`0201\` is \`p/1/2.css\` and \`p/3/1.css\`, an
 Written by \`node tools/build-looks.mjs\`. Do not edit them: change \`create/presets.json\` and run it again.
 `;
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
-  fs.rmSync(path.join(root, 'p'), { recursive: true, force: true });
-  const files = looks(JSON.parse(fs.readFileSync(path.join(root, 'create/presets.json'), 'utf8')));
-  for (const [f, css] of files) { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), css); }
-  fs.writeFileSync(path.join(root, 'p/README.md'), README);
+if (isMain(import.meta.url)) {
+  fs.rmSync(path.join(ROOT, 'p'), { recursive: true, force: true });
+  const files = looks(JSON.parse(fs.readFileSync(path.join(ROOT, 'create/presets.json'), 'utf8')));
+  for (const [file, css] of files) {
+    fs.mkdirSync(path.dirname(path.join(ROOT, file)), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, file), css);
+  }
+  fs.writeFileSync(path.join(ROOT, 'p/README.md'), README);
   console.log(`✓ ${files.length} files in p/`);
 }

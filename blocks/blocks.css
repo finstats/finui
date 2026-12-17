@@ -29,8 +29,6 @@
 .blk-rank { width: 1.5em; flex: none; text-align: right; font-size: 13px; color: var(--text-faint); }
 .blk-value { display: grid; justify-items: end; gap: 2px; flex: none; font-size: 12.5px; }
 .blk-value strong { color: var(--text-strong); }
-.blk-dl { display: grid; gap: 6px; }
-.blk-dl__top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; min-width: 0; }
 .blk-key-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--bg-sunken); border: 1px solid var(--border-soft); border-radius: var(--radius-control); min-width: 0; }
 .blk-shortcuts { display: grid; }
 .blk-shortcuts li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; font-size: 13px; }
@@ -53,7 +51,6 @@
 .blk-bars__row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; font-size: 13px; }
 .blk-bars__fill { position: absolute; inset: 0 auto 0 0; border-radius: var(--radius-sm); background: var(--accent-wash); }
 .blk-bars__name, .blk-bars__value { position: relative; }
-.blk-spark { width: 72px; height: 22px; }
 .blk-stats { grid-template-columns: minmax(0, 1fr); }
 /* Dates: times to choose from, a week of plans. */
 .blk-slots { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -63,17 +60,11 @@
 .blk-agenda__date { font-size: 12px; font-weight: 600; color: var(--text-faint); text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
 .blk-agenda__items { display: grid; gap: 6px; font-size: 13px; }
 .blk-agenda__item { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-/* Forms: six boxes for a code, a field with a button beside it, an address and a role, a place to drop a file. */
-.blk-otp { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.blk-otp__box { width: 40px; text-align: center; font-size: 18px; padding-left: 0; padding-right: 0; }
-.blk-otp__dash { color: var(--text-faint); }
+/* Forms: a field with a button beside it, an address and a role. */
 .blk-inline { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .blk-inline .fui-field__input { flex: 1; min-width: 0; }
 .blk-key-row--boxed { padding: 6px 10px; }
 .blk-invite { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; }
-.blk-drop { display: grid; justify-items: center; gap: 6px; padding: 22px 16px; text-align: center; color: var(--text-muted); border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--bg-sunken); }
-.blk-drop strong { color: var(--text); }
-.blk-drop.is-over { border-color: var(--accent); background: var(--accent-wash); }
 /* Lists: rows on a line, unread marks, one bar of parts. */
 .blk-feed { gap: 14px; }
 .blk-feed > .blk-list__row { position: relative; align-items: flex-start; }
@@ -139,6 +130,8 @@
 .blk-phone { width: 100%; }
 .blk-phone__screen { position: relative; width: 100%; max-width: 340px; height: 560px; margin-inline: auto; box-sizing: border-box; overflow: hidden; overflow: clip; isolation: isolate; border: 1px solid var(--border-strong); border-radius: calc(var(--radius-lg) * 3); background: var(--bg); color: var(--text); }
 .blk-phone__top { display: flex; align-items: center; gap: 8px; height: 48px; box-sizing: border-box; padding: 0 12px; background: var(--bg-sunken); border-bottom: 1px solid var(--border-soft); }
+/* Where the menu's own button goes; nothing at all for a menu without one. */
+.blk-phone__corner { display: contents; }
 .blk-phone__page { height: calc(100% - 48px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 0 12px; }
 .blk-phone__bar { position: sticky; top: 0; z-index: 1; padding: 10px 0; background: var(--bg); }
 .blk-phone__notes { display: grid; gap: 10px; }

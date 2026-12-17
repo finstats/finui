@@ -1,0 +1,7 @@
+/* What the gallery and FinUI create share of layout: the mark in their top bar. */
+/* FinUI's mark in the top bar, without its tile: one file per theme (a darker teal by day, for the paper), the other hidden. */
+.site-logo { display: inline-block; vertical-align: -3px; margin-right: 8px; }
+.site-logo--dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-logo--light { display: none; } :root:not([data-theme="light"]) .site-logo--dark { display: inline-block; } }
+:root[data-theme="dark"] .site-logo--light { display: none; }
+:root[data-theme="dark"] .site-logo--dark { display: inline-block; }

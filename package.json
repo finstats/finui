@@ -4,7 +4,19 @@
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
+    "check": "tsc --noEmit",
     "site": "node tools/build-site.mjs _site",
+    "registry": "node tools/build-registry.mjs",
+    "looks": "node tools/build-looks.mjs",
     "icons": "node tools/build-icons.mjs icons"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "preact": "11.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
   }
 }

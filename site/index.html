@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <title>FinUI</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <meta name="description" content="FinUI: the components FinStats is built from. React components in TypeScript and plain CSS, yours to copy, light and dark from one set of tokens.">
+  <script>try { const t = localStorage.getItem('finui.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* the device decides */ }</script>
+  <!-- tools/build-site.mjs puts the built files in place of these. -->
+  <link rel="stylesheet" href="finui.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="../blocks/blocks.css">
+  <link rel="stylesheet" href="gallery/gallery.css">
+  <script type="module" src="gallery/main.tsx"></script>
+</head>
+<body>
+  <div id="demo" class="demo"><p class="demo-loading">Loading FinUI…</p></div>
+  <noscript><p class="demo-loading">The gallery draws every component with JavaScript, as an app built with FinUI does.</p></noscript>
+</body>
+</html>

@@ -5,3 +5,7 @@ icons/
 /qa/
 target/
 Cargo.lock
+
+# The toolchain and what it builds
+/node_modules/
+/_site/

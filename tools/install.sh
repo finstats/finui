@@ -4,7 +4,7 @@
 # preset made at FinUI create after tokens.css' own. Nothing but sh and curl:
 #   curl -fsSL https://finui.finstats.no/install.sh | sh -s -- <code> [--css] [--dir <folder>]
 # A preset is one small file of tokens per choice (p/<axis>/<option>.css), fetched in axis order: the later sets a
-# token last, as create/preset.js says it should.
+# token last, as create/preset.ts says it should.
 set -eu
 
 SITE="${FINUI_SITE:-https://finui.finstats.no}"
@@ -17,6 +17,8 @@ usage() {
 FinUI: the components FinStats is built from.
 
   curl -fsSL https://finui.finstats.no/install.sh | sh -s -- <code> [--css] [--dir <folder>]
+
+  Copies the React components (TypeScript), their styles and fonts into ./finui, yours to change.
 
   <code>          a preset made at https://finui.finstats.no/create/ (none: FinUI as it ships)
   --dir <folder>  where to put it (default: finui); it must be empty, or not there yet
@@ -76,8 +78,9 @@ if [ "$css" = 1 ]; then
   [ -z "$block" ] || printf '%s\n' "$block" >> "$work/finui.css"
   shown="$dir/finui.css"
 else
-  for f in $FILES; do get "$f"; done
-  [ -z "$block" ] || printf '%s\n' "$block" >> "$work/tokens.css"
+  # Beside each component's own stylesheet, all of them joined in finui.css: the one a project imports.
+  for f in $FILES finui.css; do get "$f"; done
+  [ -z "$block" ] || for f in tokens.css finui.css; do printf '%s\n' "$block" >> "$work/$f"; done
   shown="$dir"
 fi
 for f in $FONTS; do get "fonts/$f"; done
@@ -87,5 +90,18 @@ cp -R "$work/." "$dir/"
 if [ "$css" = 1 ]; then
   printf 'FinUI: %s%s, with its fonts beside it.\n' "$shown" "${code:+ (preset $code)}"
 else
-  printf "FinUI is in %s%s. Load tokens.css, base.css and each component's CSS in registry.json's order, then import what you need.\n" "$shown" "${code:+, with preset $code}"
+  # The folder as tsconfig.json and an import say it.
+  case "$dir" in /*|./*|../*) here="$dir" ;; *) here="./$dir" ;; esac
+  printf 'FinUI is in %s%s. To use it in a React project:\n' "$shown" "${code:+, with preset $code}"
+  cat <<NEXT
+
+  1. tsconfig.json, under compilerOptions (and the same alias in your bundler, if it does not read it there):
+       "paths": { "@/components/ui/*": ["$here/components/ui/*"] }
+  2. Once, where your app starts:
+       import '$here/finui.css';
+  3. Anywhere:
+       import { Button } from '@/components/ui/button';
+
+Every component, with an example to copy: $SITE
+NEXT
 fi

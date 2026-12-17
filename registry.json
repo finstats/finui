@@ -5,17 +5,34 @@
   "foundation": [
     "tokens.css",
     "base.css",
-    "core.js",
-    "format.js",
-    "i18n.js"
+    "lib/arrow-step.ts",
+    "lib/cn.ts",
+    "lib/format.ts",
+    "lib/i18n.ts",
+    "lib/icons.ts",
+    "lib/picture.tsx",
+    "lib/store.ts",
+    "lib/use-controlled.ts",
+    "lib/use-hosted-search.ts",
+    "lib/use-outside.ts",
+    "lib/use-overlay.ts"
   ],
   "components": [
+    {
+      "name": "icon",
+      "category": "primitive",
+      "files": [
+        "components/ui/icon.tsx"
+      ],
+      "tokens": [],
+      "requires": []
+    },
     {
       "name": "button",
       "category": "primitive",
       "files": [
-        "components/button/button.js",
-        "components/button/button.css"
+        "components/ui/button.tsx",
+        "components/ui/button.css"
       ],
       "tokens": [
         "--border",
@@ -37,15 +54,17 @@
         "--text-muted"
       ],
       "requires": [
-        "core"
+        "icon",
+        "spinner",
+        "animated-icon"
       ]
     },
     {
       "name": "card",
       "category": "primitive",
       "files": [
-        "components/card/card.js",
-        "components/card/card.css"
+        "components/ui/card.tsx",
+        "components/ui/card.css"
       ],
       "tokens": [
         "--bg-2",
@@ -65,7 +84,7 @@
         "--text-strong"
       ],
       "requires": [
-        "core",
+        "icon",
         "button"
       ]
     },
@@ -73,8 +92,8 @@
       "name": "chip",
       "category": "primitive",
       "files": [
-        "components/chip/chip.js",
-        "components/chip/chip.css"
+        "components/ui/chip.tsx",
+        "components/ui/chip.css"
       ],
       "tokens": [
         "--accent",
@@ -91,15 +110,15 @@
         "--text-strong"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "badge",
       "category": "primitive",
       "files": [
-        "components/badge/badge.js",
-        "components/badge/badge.css"
+        "components/ui/badge.tsx",
+        "components/ui/badge.css"
       ],
       "tokens": [
         "--accent-hi",
@@ -115,15 +134,15 @@
         "--warning"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "empty",
       "category": "primitive",
       "files": [
-        "components/empty/empty.js",
-        "components/empty/empty.css"
+        "components/ui/empty.tsx",
+        "components/ui/empty.css"
       ],
       "tokens": [
         "--border",
@@ -137,7 +156,6 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
         "button",
         "card"
       ]
@@ -146,8 +164,8 @@
       "name": "error",
       "category": "primitive",
       "files": [
-        "components/error/error.js",
-        "components/error/error.css"
+        "components/ui/error.tsx",
+        "components/ui/error.css"
       ],
       "tokens": [
         "--critical",
@@ -156,7 +174,7 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
+        "icon",
         "button",
         "card",
         "animated-icon"
@@ -166,40 +184,37 @@
       "name": "spinner",
       "category": "primitive",
       "files": [
-        "components/spinner/spinner.js",
-        "components/spinner/spinner.css"
+        "components/ui/spinner.tsx",
+        "components/ui/spinner.css"
       ],
       "tokens": [
         "--text-muted"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "animated-icon",
       "category": "primitive",
       "files": [
-        "components/animated-icon/animated-icon.js",
-        "components/animated-icon/motions.js",
-        "components/animated-icon/svg.js",
-        "components/animated-icon/animated-icon.css"
+        "components/ui/animated-icon.tsx",
+        "components/ui/animated-icon.motions.ts",
+        "components/ui/animated-icon.svg.ts",
+        "components/ui/animated-icon.css"
       ],
       "tokens": [
         "--icon-cycle",
         "--text"
       ],
       "requires": [
-        "core",
-        "button"
+        "icon"
       ]
     },
     {
       "name": "skeleton",
       "category": "primitive",
       "files": [
-        "components/skeleton/skeleton.js",
-        "components/skeleton/skeleton.css"
+        "components/ui/skeleton.tsx",
+        "components/ui/skeleton.css"
       ],
       "tokens": [
         "--radius",
@@ -208,7 +223,6 @@
         "--skeleton"
       ],
       "requires": [
-        "core",
         "card",
         "stat-tile"
       ]
@@ -217,8 +231,8 @@
       "name": "field",
       "category": "primitive",
       "files": [
-        "components/field/field.js",
-        "components/field/field.css"
+        "components/ui/field.tsx",
+        "components/ui/field.css"
       ],
       "tokens": [
         "--accent",
@@ -238,15 +252,15 @@
         "--text-muted"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "toggle",
       "category": "primitive",
       "files": [
-        "components/toggle/toggle.js",
-        "components/toggle/toggle.css"
+        "components/ui/toggle.tsx",
+        "components/ui/toggle.css"
       ],
       "tokens": [
         "--accent",
@@ -259,16 +273,14 @@
         "--shadow",
         "--text-faint"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "segmented",
       "category": "primitive",
       "files": [
-        "components/segmented/segmented.js",
-        "components/segmented/segmented.css"
+        "components/ui/segmented.tsx",
+        "components/ui/segmented.css"
       ],
       "tokens": [
         "--bg-sunken",
@@ -281,17 +293,15 @@
         "--text",
         "--text-muted"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "calendar",
       "category": "pattern",
       "files": [
-        "components/calendar/dates.js",
-        "components/calendar/calendar.js",
-        "components/calendar/calendar.css"
+        "components/ui/calendar.tsx",
+        "components/ui/calendar.dates.ts",
+        "components/ui/calendar.css"
       ],
       "tokens": [
         "--accent",
@@ -313,15 +323,15 @@
         "--text-strong"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "combobox",
       "category": "primitive",
       "files": [
-        "components/combobox/combobox.js",
-        "components/combobox/combobox.css"
+        "components/ui/combobox.tsx",
+        "components/ui/combobox.css"
       ],
       "tokens": [
         "--accent",
@@ -343,7 +353,7 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
+        "icon",
         "popover"
       ]
     },
@@ -351,8 +361,8 @@
       "name": "copy",
       "category": "primitive",
       "files": [
-        "components/copy/copy.js",
-        "components/copy/copy.css"
+        "components/ui/copy.tsx",
+        "components/ui/copy.css"
       ],
       "tokens": [
         "--good",
@@ -363,15 +373,15 @@
         "--text-muted"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "stat-tile",
       "category": "primitive",
       "files": [
-        "components/stat-tile/stat-tile.js",
-        "components/stat-tile/stat-tile.css"
+        "components/ui/stat-tile.tsx",
+        "components/ui/stat-tile.css"
       ],
       "tokens": [
         "--accent",
@@ -393,23 +403,21 @@
         "--text-strong"
       ],
       "requires": [
-        "core",
-        "skeleton"
+        "icon"
       ]
     },
     {
       "name": "facts",
       "category": "primitive",
       "files": [
-        "components/facts/facts.js",
-        "components/facts/facts.css"
+        "components/ui/facts.tsx",
+        "components/ui/facts.css"
       ],
       "tokens": [
         "--text",
         "--text-faint"
       ],
       "requires": [
-        "core",
         "field"
       ]
     },
@@ -417,24 +425,22 @@
       "name": "meter",
       "category": "primitive",
       "files": [
-        "components/meter/meter.js",
-        "components/meter/meter.css"
+        "components/ui/meter.tsx",
+        "components/ui/meter.css"
       ],
       "tokens": [
         "--accent-hi",
         "--radius-pill",
         "--wash-2"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "poster",
       "category": "primitive",
       "files": [
-        "components/poster/poster.js",
-        "components/poster/poster.css"
+        "components/ui/poster.tsx",
+        "components/ui/poster.css"
       ],
       "tokens": [
         "--bg-sunken",
@@ -446,38 +452,34 @@
         "--shadow",
         "--text-faint"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "avatar",
       "category": "primitive",
       "files": [
-        "components/avatar/avatar.js",
-        "components/avatar/avatar.css"
+        "components/ui/avatar.tsx",
+        "components/ui/avatar.css"
       ],
       "tokens": [
         "--wash-2",
         "--wash-2-text"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "pagination",
       "category": "primitive",
       "files": [
-        "components/pagination/pagination.js",
-        "components/pagination/pagination.css"
+        "components/ui/pagination.tsx",
+        "components/ui/pagination.css"
       ],
       "tokens": [
         "--border-soft",
         "--text-muted"
       ],
       "requires": [
-        "core",
+        "icon",
         "button"
       ]
     },
@@ -485,8 +487,8 @@
       "name": "sections",
       "category": "pattern",
       "files": [
-        "components/sections/sections.js",
-        "components/sections/sections.css"
+        "components/ui/sections.tsx",
+        "components/ui/sections.css"
       ],
       "tokens": [
         "--accent",
@@ -504,7 +506,7 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
+        "icon",
         "card",
         "setting-row"
       ]
@@ -513,8 +515,8 @@
       "name": "page-header",
       "category": "pattern",
       "files": [
-        "components/page-header/page-header.js",
-        "components/page-header/page-header.css"
+        "components/ui/page-header.tsx",
+        "components/ui/page-header.css"
       ],
       "tokens": [
         "--heading-case",
@@ -524,16 +526,14 @@
         "--text-strong",
         "--title-weight"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "setting-row",
       "category": "pattern",
       "files": [
-        "components/setting-row/setting-row.js",
-        "components/setting-row/setting-row.css"
+        "components/ui/setting-row.tsx",
+        "components/ui/setting-row.css"
       ],
       "tokens": [
         "--accent",
@@ -544,7 +544,6 @@
         "--text"
       ],
       "requires": [
-        "core",
         "field"
       ]
     },
@@ -552,8 +551,8 @@
       "name": "modal",
       "category": "pattern",
       "files": [
-        "components/modal/modal.js",
-        "components/modal/modal.css"
+        "components/ui/modal.tsx",
+        "components/ui/modal.css"
       ],
       "tokens": [
         "--backdrop",
@@ -569,7 +568,7 @@
         "--shadow"
       ],
       "requires": [
-        "core",
+        "icon",
         "button"
       ]
     },
@@ -577,8 +576,9 @@
       "name": "data-table",
       "category": "pattern",
       "files": [
-        "components/data-table/data-table.js",
-        "components/data-table/data-table.css"
+        "components/ui/data-table.tsx",
+        "components/ui/data-table.plan.ts",
+        "components/ui/data-table.css"
       ],
       "tokens": [
         "--accent-hi",
@@ -595,7 +595,7 @@
         "--tint"
       ],
       "requires": [
-        "core",
+        "icon",
         "card",
         "field"
       ]
@@ -604,25 +604,22 @@
       "name": "rank-list",
       "category": "pattern",
       "files": [
-        "components/rank-list/rank-list.js",
-        "components/rank-list/rank-list.css"
+        "components/ui/rank-list.tsx",
+        "components/ui/rank-list.css"
       ],
       "tokens": [
         "--border-soft",
         "--text",
         "--text-faint"
       ],
-      "requires": [
-        "core",
-        "avatar"
-      ]
+      "requires": []
     },
     {
       "name": "media-card",
       "category": "pattern",
       "files": [
-        "components/media-card/media-card.js",
-        "components/media-card/media-card.css"
+        "components/ui/media-card.tsx",
+        "components/ui/media-card.css"
       ],
       "tokens": [
         "--accent",
@@ -632,7 +629,6 @@
         "--text-faint"
       ],
       "requires": [
-        "core",
         "poster"
       ]
     },
@@ -640,8 +636,8 @@
       "name": "tooltip",
       "category": "pattern",
       "files": [
-        "components/tooltip/tooltip.js",
-        "components/tooltip/tooltip.css"
+        "components/ui/tooltip.tsx",
+        "components/ui/tooltip.css"
       ],
       "tokens": [
         "--border",
@@ -653,17 +649,15 @@
         "--text-strong",
         "--tooltip-bg"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "context-menu",
       "category": "pattern",
       "files": [
-        "components/context-menu/plan.js",
-        "components/context-menu/context-menu.js",
-        "components/context-menu/context-menu.css"
+        "components/ui/context-menu.tsx",
+        "components/ui/context-menu.plan.ts",
+        "components/ui/context-menu.css"
       ],
       "tokens": [
         "--bg-2",
@@ -682,15 +676,15 @@
         "--text-muted"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "theme-switch",
       "category": "pattern",
       "files": [
-        "components/theme-switch/theme-switch.js",
-        "components/theme-switch/theme-switch.css"
+        "components/ui/theme-switch.tsx",
+        "components/ui/theme-switch.css"
       ],
       "tokens": [
         "--accent",
@@ -709,16 +703,16 @@
         "--warning"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "search",
       "category": "pattern",
       "files": [
-        "components/search/plan.js",
-        "components/search/search.js",
-        "components/search/search.css"
+        "components/ui/search.tsx",
+        "components/ui/search.plan.ts",
+        "components/ui/search.css"
       ],
       "tokens": [
         "--accent-hi",
@@ -742,16 +736,16 @@
         "--text-muted"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "sheet",
       "category": "pattern",
       "files": [
-        "components/sheet/plan.js",
-        "components/sheet/sheet.js",
-        "components/sheet/sheet.css"
+        "components/ui/sheet.tsx",
+        "components/ui/sheet.plan.ts",
+        "components/ui/sheet.css"
       ],
       "tokens": [
         "--backdrop",
@@ -772,7 +766,7 @@
         "--text-strong"
       ],
       "requires": [
-        "core",
+        "icon",
         "button"
       ]
     },
@@ -780,8 +774,8 @@
       "name": "jump-bar",
       "category": "pattern",
       "files": [
-        "components/jump-bar/jump-bar.js",
-        "components/jump-bar/jump-bar.css"
+        "components/ui/jump-bar.tsx",
+        "components/ui/jump-bar.css"
       ],
       "tokens": [
         "--accent-hi",
@@ -803,7 +797,7 @@
         "--text-strong"
       ],
       "requires": [
-        "core",
+        "icon",
         "sheet"
       ]
     },
@@ -811,9 +805,9 @@
       "name": "mobile-nav",
       "category": "pattern",
       "files": [
-        "components/mobile-nav/plan.js",
-        "components/mobile-nav/mobile-nav.js",
-        "components/mobile-nav/mobile-nav.css"
+        "components/ui/mobile-nav.tsx",
+        "components/ui/mobile-nav.plan.ts",
+        "components/ui/mobile-nav.css"
       ],
       "tokens": [
         "--accent",
@@ -851,7 +845,7 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
+        "icon",
         "search",
         "sheet"
       ]
@@ -860,9 +854,9 @@
       "name": "desktop-nav",
       "category": "pattern",
       "files": [
-        "components/desktop-nav/plan.js",
-        "components/desktop-nav/desktop-nav.js",
-        "components/desktop-nav/desktop-nav.css"
+        "components/ui/desktop-nav.tsx",
+        "components/ui/desktop-nav.plan.ts",
+        "components/ui/desktop-nav.css"
       ],
       "tokens": [
         "--accent",
@@ -902,7 +896,7 @@
         "--tooltip-bg"
       ],
       "requires": [
-        "core",
+        "icon",
         "search"
       ]
     },
@@ -910,8 +904,8 @@
       "name": "swatch",
       "category": "primitive",
       "files": [
-        "components/swatch/swatch.js",
-        "components/swatch/swatch.css"
+        "components/ui/swatch.tsx",
+        "components/ui/swatch.css"
       ],
       "tokens": [
         "--bg-2",
@@ -921,15 +915,15 @@
         "--text-muted"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "theme-frame",
       "category": "pattern",
       "files": [
-        "components/theme-frame/theme-frame.js",
-        "components/theme-frame/theme-frame.css"
+        "components/ui/theme-frame.tsx",
+        "components/ui/theme-frame.css"
       ],
       "tokens": [
         "--bg",
@@ -937,41 +931,41 @@
         "--radius",
         "--text"
       ],
-      "requires": [
-        "core",
-        "button"
-      ]
+      "requires": []
     },
     {
       "name": "code-block",
       "category": "pattern",
       "files": [
-        "components/code-block/code-block.js",
-        "components/code-block/code-block.css"
+        "components/ui/code-block.tsx",
+        "components/ui/code-block.plan.ts",
+        "components/ui/code-block.css"
       ],
       "tokens": [
+        "--accent-hi",
         "--bg-2",
         "--bg-sunken",
         "--border-soft",
+        "--good",
         "--mono",
         "--radius",
         "--radius-control",
         "--radius-sm",
         "--text",
-        "--text-muted"
+        "--text-muted",
+        "--warning"
       ],
       "requires": [
-        "core",
-        "copy",
-        "segmented"
+        "segmented",
+        "copy"
       ]
     },
     {
       "name": "picker",
       "category": "pattern",
       "files": [
-        "components/picker/picker.js",
-        "components/picker/picker.css"
+        "components/ui/picker.tsx",
+        "components/ui/picker.css"
       ],
       "tokens": [
         "--accent-hi",
@@ -989,16 +983,15 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
-        "swatch"
+        "icon"
       ]
     },
     {
       "name": "hero",
       "category": "pattern",
       "files": [
-        "components/hero/hero.js",
-        "components/hero/hero.css"
+        "components/ui/hero.tsx",
+        "components/ui/hero.css"
       ],
       "tokens": [
         "--font-heading",
@@ -1008,18 +1001,14 @@
         "--text-muted",
         "--title-weight"
       ],
-      "requires": [
-        "core",
-        "button",
-        "card"
-      ]
+      "requires": []
     },
     {
       "name": "top-bar",
       "category": "pattern",
       "files": [
-        "components/top-bar/top-bar.js",
-        "components/top-bar/top-bar.css"
+        "components/ui/top-bar.tsx",
+        "components/ui/top-bar.css"
       ],
       "tokens": [
         "--accent",
@@ -1031,17 +1020,14 @@
         "--text-muted",
         "--text-strong"
       ],
-      "requires": [
-        "core",
-        "button"
-      ]
+      "requires": []
     },
     {
       "name": "choice",
       "category": "primitive",
       "files": [
-        "components/choice/choice.js",
-        "components/choice/choice.css"
+        "components/ui/choice.tsx",
+        "components/ui/choice.css"
       ],
       "tokens": [
         "--accent",
@@ -1058,16 +1044,16 @@
         "--text-faint"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "slider",
       "category": "primitive",
       "files": [
-        "components/slider/plan.js",
-        "components/slider/slider.js",
-        "components/slider/slider.css"
+        "components/ui/slider.tsx",
+        "components/ui/slider.plan.ts",
+        "components/ui/slider.css"
       ],
       "tokens": [
         "--accent",
@@ -1080,17 +1066,15 @@
         "--text-muted",
         "--track"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "number-stepper",
       "category": "primitive",
       "files": [
-        "components/number-stepper/plan.js",
-        "components/number-stepper/number-stepper.js",
-        "components/number-stepper/number-stepper.css"
+        "components/ui/number-stepper.tsx",
+        "components/ui/number-stepper.plan.ts",
+        "components/ui/number-stepper.css"
       ],
       "tokens": [
         "--accent",
@@ -1105,16 +1089,16 @@
         "--text-muted"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "otp",
       "category": "primitive",
       "files": [
-        "components/otp/plan.js",
-        "components/otp/otp.js",
-        "components/otp/otp.css"
+        "components/ui/otp.tsx",
+        "components/ui/otp.plan.ts",
+        "components/ui/otp.css"
       ],
       "tokens": [
         "--accent",
@@ -1126,17 +1110,15 @@
         "--text-faint",
         "--text-strong"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "tag-input",
       "category": "pattern",
       "files": [
-        "components/tag-input/plan.js",
-        "components/tag-input/tag-input.js",
-        "components/tag-input/tag-input.css"
+        "components/ui/tag-input.tsx",
+        "components/ui/tag-input.plan.ts",
+        "components/ui/tag-input.css"
       ],
       "tokens": [
         "--accent",
@@ -1149,7 +1131,6 @@
         "--text-faint"
       ],
       "requires": [
-        "core",
         "chip"
       ]
     },
@@ -1157,9 +1138,9 @@
       "name": "file-drop",
       "category": "pattern",
       "files": [
-        "components/file-drop/plan.js",
-        "components/file-drop/file-drop.js",
-        "components/file-drop/file-drop.css"
+        "components/ui/file-drop.tsx",
+        "components/ui/file-drop.plan.ts",
+        "components/ui/file-drop.css"
       ],
       "tokens": [
         "--accent",
@@ -1185,16 +1166,16 @@
         "--track"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "date-picker",
       "category": "pattern",
       "files": [
-        "components/date-picker/plan.js",
-        "components/date-picker/date-picker.js",
-        "components/date-picker/date-picker.css"
+        "components/ui/date-picker.tsx",
+        "components/ui/date-picker.plan.ts",
+        "components/ui/date-picker.css"
       ],
       "tokens": [
         "--accent",
@@ -1209,18 +1190,18 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
-        "calendar",
-        "field"
+        "icon",
+        "field",
+        "calendar"
       ]
     },
     {
       "name": "popover",
       "category": "pattern",
       "files": [
-        "components/popover/plan.js",
-        "components/popover/popover.js",
-        "components/popover/popover.css"
+        "components/ui/popover.tsx",
+        "components/ui/popover.plan.ts",
+        "components/ui/popover.css"
       ],
       "tokens": [
         "--bg-2",
@@ -1230,24 +1211,21 @@
         "--text",
         "--text-strong"
       ],
-      "requires": [
-        "core",
-        "button"
-      ]
+      "requires": []
     },
     {
       "name": "dropdown-menu",
       "category": "pattern",
       "files": [
-        "components/dropdown-menu/dropdown-menu.js",
-        "components/dropdown-menu/dropdown-menu.css"
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/dropdown-menu.css"
       ],
       "tokens": [
         "--ease",
         "--text-muted"
       ],
       "requires": [
-        "core",
+        "icon",
         "button",
         "context-menu"
       ]
@@ -1256,8 +1234,8 @@
       "name": "drawer",
       "category": "pattern",
       "files": [
-        "components/drawer/drawer.js",
-        "components/drawer/drawer.css"
+        "components/ui/drawer.tsx",
+        "components/ui/drawer.css"
       ],
       "tokens": [
         "--bg-2",
@@ -1272,7 +1250,7 @@
         "--text-strong"
       ],
       "requires": [
-        "core",
+        "icon",
         "button",
         "modal"
       ]
@@ -1281,9 +1259,9 @@
       "name": "toast",
       "category": "pattern",
       "files": [
-        "components/toast/plan.js",
-        "components/toast/toast.js",
-        "components/toast/toast.css"
+        "components/ui/toast.tsx",
+        "components/ui/toast.plan.ts",
+        "components/ui/toast.css"
       ],
       "tokens": [
         "--bg-2",
@@ -1298,7 +1276,7 @@
         "--warning"
       ],
       "requires": [
-        "core",
+        "icon",
         "button"
       ]
     },
@@ -1306,8 +1284,8 @@
       "name": "callout",
       "category": "pattern",
       "files": [
-        "components/callout/callout.js",
-        "components/callout/callout.css"
+        "components/ui/callout.tsx",
+        "components/ui/callout.css"
       ],
       "tokens": [
         "--accent",
@@ -1327,7 +1305,7 @@
         "--warning"
       ],
       "requires": [
-        "core",
+        "icon",
         "button"
       ]
     },
@@ -1335,9 +1313,9 @@
       "name": "progress",
       "category": "primitive",
       "files": [
-        "components/progress/plan.js",
-        "components/progress/progress.js",
-        "components/progress/progress.css"
+        "components/ui/progress.tsx",
+        "components/ui/progress.plan.ts",
+        "components/ui/progress.css"
       ],
       "tokens": [
         "--accent",
@@ -1350,16 +1328,14 @@
         "--text-muted",
         "--track"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "kbd",
       "category": "primitive",
       "files": [
-        "components/kbd/kbd.js",
-        "components/kbd/kbd.css"
+        "components/ui/kbd.tsx",
+        "components/ui/kbd.css"
       ],
       "tokens": [
         "--bg-sunken",
@@ -1370,17 +1346,15 @@
         "--text-faint",
         "--text-muted"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "tabs",
       "category": "pattern",
       "files": [
-        "components/tabs/plan.js",
-        "components/tabs/tabs.js",
-        "components/tabs/tabs.css"
+        "components/ui/tabs.tsx",
+        "components/ui/tabs.plan.ts",
+        "components/ui/tabs.css"
       ],
       "tokens": [
         "--accent",
@@ -1395,17 +1369,15 @@
         "--text-muted",
         "--text-strong"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     },
     {
       "name": "breadcrumb",
       "category": "pattern",
       "files": [
-        "components/breadcrumb/plan.js",
-        "components/breadcrumb/breadcrumb.js",
-        "components/breadcrumb/breadcrumb.css"
+        "components/ui/breadcrumb.tsx",
+        "components/ui/breadcrumb.plan.ts",
+        "components/ui/breadcrumb.css"
       ],
       "tokens": [
         "--hover",
@@ -1416,16 +1388,16 @@
         "--text-strong"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "steps",
       "category": "pattern",
       "files": [
-        "components/steps/plan.js",
-        "components/steps/steps.js",
-        "components/steps/steps.css"
+        "components/ui/steps.tsx",
+        "components/ui/steps.plan.ts",
+        "components/ui/steps.css"
       ],
       "tokens": [
         "--accent",
@@ -1441,16 +1413,16 @@
         "--text-strong"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "timeline",
       "category": "pattern",
       "files": [
-        "components/timeline/plan.js",
-        "components/timeline/timeline.js",
-        "components/timeline/timeline.css"
+        "components/ui/timeline.tsx",
+        "components/ui/timeline.plan.ts",
+        "components/ui/timeline.css"
       ],
       "tokens": [
         "--bg-2",
@@ -1467,16 +1439,16 @@
         "--warning"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "avatar-group",
       "category": "primitive",
       "files": [
-        "components/avatar-group/plan.js",
-        "components/avatar-group/avatar-group.js",
-        "components/avatar-group/avatar-group.css"
+        "components/ui/avatar-group.tsx",
+        "components/ui/avatar-group.plan.ts",
+        "components/ui/avatar-group.css"
       ],
       "tokens": [
         "--bg-2",
@@ -1485,7 +1457,6 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
         "avatar"
       ]
     },
@@ -1493,9 +1464,9 @@
       "name": "shelf",
       "category": "pattern",
       "files": [
-        "components/shelf/plan.js",
-        "components/shelf/shelf.js",
-        "components/shelf/shelf.css"
+        "components/ui/shelf.tsx",
+        "components/ui/shelf.plan.ts",
+        "components/ui/shelf.css"
       ],
       "tokens": [
         "--bg-2",
@@ -1512,16 +1483,16 @@
         "--text-strong"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "chart",
       "category": "chart",
       "files": [
-        "components/chart/plan.js",
-        "components/chart/chart.js",
-        "components/chart/chart.css"
+        "components/ui/chart.tsx",
+        "components/ui/chart.plan.ts",
+        "components/ui/chart.css"
       ],
       "tokens": [
         "--axis",
@@ -1540,7 +1511,6 @@
         "--warning"
       ],
       "requires": [
-        "core",
         "tooltip"
       ]
     },
@@ -1548,12 +1518,11 @@
       "name": "bar-chart",
       "category": "chart",
       "files": [
-        "components/bar-chart/bar-chart.js",
-        "components/bar-chart/bar-chart.css"
+        "components/ui/bar-chart.tsx",
+        "components/ui/bar-chart.css"
       ],
       "tokens": [],
       "requires": [
-        "core",
         "chart"
       ]
     },
@@ -1561,12 +1530,11 @@
       "name": "line-chart",
       "category": "chart",
       "files": [
-        "components/line-chart/line-chart.js",
-        "components/line-chart/line-chart.css"
+        "components/ui/line-chart.tsx",
+        "components/ui/line-chart.css"
       ],
       "tokens": [],
       "requires": [
-        "core",
         "chart"
       ]
     },
@@ -1574,15 +1542,14 @@
       "name": "donut-chart",
       "category": "chart",
       "files": [
-        "components/donut-chart/donut-chart.js",
-        "components/donut-chart/donut-chart.css"
+        "components/ui/donut-chart.tsx",
+        "components/ui/donut-chart.css"
       ],
       "tokens": [
         "--text-faint",
         "--text-strong"
       ],
       "requires": [
-        "core",
         "chart"
       ]
     },
@@ -1590,15 +1557,14 @@
       "name": "heatmap",
       "category": "chart",
       "files": [
-        "components/heatmap/heatmap.js",
-        "components/heatmap/heatmap.css"
+        "components/ui/heatmap.tsx",
+        "components/ui/heatmap.css"
       ],
       "tokens": [
         "--text",
         "--text-faint"
       ],
       "requires": [
-        "core",
         "chart"
       ]
     },
@@ -1606,8 +1572,8 @@
       "name": "sparkline",
       "category": "chart",
       "files": [
-        "components/sparkline/sparkline.js",
-        "components/sparkline/sparkline.css"
+        "components/ui/sparkline.tsx",
+        "components/ui/sparkline.css"
       ],
       "tokens": [
         "--accent",
@@ -1616,7 +1582,6 @@
         "--text-muted"
       ],
       "requires": [
-        "core",
         "chart"
       ]
     },
@@ -1624,8 +1589,8 @@
       "name": "bar-list",
       "category": "chart",
       "files": [
-        "components/bar-list/bar-list.js",
-        "components/bar-list/bar-list.css"
+        "components/ui/bar-list.tsx",
+        "components/ui/bar-list.css"
       ],
       "tokens": [
         "--mono",
@@ -1638,7 +1603,6 @@
         "--track"
       ],
       "requires": [
-        "core",
         "chart"
       ]
     },
@@ -1646,9 +1610,9 @@
       "name": "to-top",
       "category": "pattern",
       "files": [
-        "components/to-top/to-top.js",
-        "components/to-top/plan.js",
-        "components/to-top/to-top.css"
+        "components/ui/to-top.tsx",
+        "components/ui/to-top.plan.ts",
+        "components/ui/to-top.css"
       ],
       "tokens": [
         "--accent",
@@ -1662,15 +1626,15 @@
         "--text"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "tile-stat",
       "category": "pattern",
       "files": [
-        "components/tile-stat/tile-stat.js",
-        "components/tile-stat/tile-stat.css"
+        "components/ui/tile-stat.tsx",
+        "components/ui/tile-stat.css"
       ],
       "tokens": [
         "--accent",
@@ -1688,15 +1652,15 @@
         "--wash-2-text"
       ],
       "requires": [
-        "core"
+        "icon"
       ]
     },
     {
       "name": "stat-card",
       "category": "pattern",
       "files": [
-        "components/stat-card/stat-card.js",
-        "components/stat-card/stat-card.css"
+        "components/ui/stat-card.tsx",
+        "components/ui/stat-card.css"
       ],
       "tokens": [
         "--accent",
@@ -1710,7 +1674,6 @@
         "--text-strong"
       ],
       "requires": [
-        "core",
         "poster"
       ]
     },
@@ -1718,8 +1681,8 @@
       "name": "stream-card",
       "category": "pattern",
       "files": [
-        "components/stream-card/stream-card.js",
-        "components/stream-card/stream-card.css"
+        "components/ui/stream-card.tsx",
+        "components/ui/stream-card.css"
       ],
       "tokens": [
         "--accent",
@@ -1735,7 +1698,7 @@
         "--track"
       ],
       "requires": [
-        "core",
+        "icon",
         "poster"
       ]
     },
@@ -1743,17 +1706,15 @@
       "name": "stat-figure",
       "category": "pattern",
       "files": [
-        "components/stat-figure/stat-figure.js",
-        "components/stat-figure/stat-figure.css"
+        "components/ui/stat-figure.tsx",
+        "components/ui/stat-figure.css"
       ],
       "tokens": [
         "--accent",
         "--text-faint",
         "--text-strong"
       ],
-      "requires": [
-        "core"
-      ]
+      "requires": []
     }
   ]
 }

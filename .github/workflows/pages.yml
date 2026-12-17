@@ -1,6 +1,7 @@
 # The site at https://finui.finstats.no/: the gallery, FinUI create, and what the installer fetches
 # (curl -fsSL https://finui.finstats.no/install.sh | sh -s -- <code>), built by tools/build-site.mjs on every push
-# to main. FinUI's checks and tests are kept privately and run before a push. No dependencies, so nothing to install first.
+# to main. FinUI's checks and tests are kept privately and run before a push. What it needs to build (esbuild, Preact) is
+# pinned in package-lock.json: npm ci installs exactly that, and runs nobody's install script.
 name: pages
 on:
   push:
@@ -20,7 +21,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
+      - run: npm ci --ignore-scripts
       - run: node tools/build-site.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
