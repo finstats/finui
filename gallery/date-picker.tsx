@@ -5,7 +5,7 @@ export const meta: Meta = {
   name: 'date-picker',
   purpose: 'Takes a day, typed in the ways people write one or picked on a calendar that opens under the field.',
   use: 'A day in a form: when a backup should start, a release date, the first day of a range to keep. min and max bound it; the day chosen is said in full under the field.',
-  avoid: 'Several days or a range (calendar, in its multiple or range mode, on the page). A time of day alone.',
+  avoid: 'How far back to look (date-range). Several days or a range on the page (calendar, in its multiple or range mode). A time of day alone.',
   variants: ['empty', 'a day chosen', 'with limits', 'the calendar open'],
   states: ['open', 'a day typed that is not one (an error in words)'],
   a11y: 'A labelled text input; the button that opens the calendar says what it does and whether it is open (aria-expanded); the calendar is a dialog Esc closes; the day chosen is announced in full.',

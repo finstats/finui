@@ -5,6 +5,8 @@
 .fui-slider__label { font-size: 13px; font-weight: 550; color: var(--text); }
 .fui-slider__value { font: 12.5px var(--mono); color: var(--text-muted); }
 .fui-slider__track { position: relative; height: 6px; margin: 6px 9px; border-radius: var(--radius-pill); background: var(--track); cursor: pointer; }
+/* A finger finds the track a little above and below it. */
+.fui-slider__track::before { content: ''; position: absolute; inset: -9px; }
 .fui-slider__fill { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-pill); background: var(--accent); }
 .fui-slider__thumb {
   position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid var(--accent); border-radius: 50%;

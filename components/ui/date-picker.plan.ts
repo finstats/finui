@@ -2,6 +2,8 @@
 // 2026-10-05, 5.10.2026, 05/10/2026 (day first, as most of the world writes it), 5 October 2026, Oct 5, 2026. Pure;
 // tested in FinUI's repository.
 
+import { allowed, type Limits } from './calendar.dates';
+
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 /** The day as YYYY-MM-DD; null for one there is not (31 February, a thirteenth month). */
@@ -41,4 +43,21 @@ export function parseDay(text: string, names: string[][] = []): string | null {
   if (monthFirst) return toKey(monthFirst[3]!, monthNamed(monthFirst[1]!, names), monthFirst[2]!);
 
   return null;
+}
+
+/** Why a typed day is not taken: it names none, or one that cannot be chosen. */
+export type Wrong = 'not_a_day' | 'outside';
+
+export interface Reading extends Limits {
+  /** Asked first; null leaves it to parseDay. */
+  parse?: (text: string) => string | null;
+  /** The months as the language writes them. */
+  months?: string[][];
+}
+
+/** The day somebody typed, or what is wrong with it. */
+export function readDay(text: string, { parse, months, ...limits }: Reading = {}): { day: string; wrong?: undefined } | { day?: undefined; wrong: Wrong } {
+  const day = parse?.(text) ?? parseDay(text, months);
+  if (!day) return { wrong: 'not_a_day' };
+  return allowed(day, limits) ? { day } : { wrong: 'outside' };
 }

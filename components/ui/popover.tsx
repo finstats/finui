@@ -61,31 +61,54 @@ export function Popover({ trigger, label, side, align, children }: PopoverProps)
         'aria-controls': id,
       })}
       {open && createPortal(
-        <Box id={id} label={label} anchor={button} side={side} align={align} onEscape={close} onPressOutside={() => setOpen(false)}>
+        <PopoverBox
+          id={id}
+          label={label}
+          anchor={button}
+          side={side}
+          align={align}
+          onEscape={close}
+          onPressOutside={() => setOpen(false)}
+        >
           {typeof children === 'function' ? children(close) : children}
-        </Box>,
+        </PopoverBox>,
         document.body,
       )}
     </>
   );
 }
 
-interface BoxProps {
+export interface PopoverBoxProps {
+  /** What its opener names in aria-controls. */
   id: string;
+  /** Its name for a screen reader. */
   label: string;
+  /** What it opens beside. */
   anchor: RefObject<HTMLElement | null>;
+  /** What opens it and closes it again, where that is only a part of the anchor: a press on it is not one outside. */
+  opener?: RefObject<HTMLElement | null>;
+  /** Where it opens. It moves to the other side when there is no room on this one. */
   side?: Side;
+  /** Which edge of the anchor it lines up with; 'fit' is the start, or the end when it has room only that way. */
   align?: Align;
+  /** Esc was pressed: close it, and give the focus back. */
   onEscape: () => void;
+  /** Something else was pressed: close it. */
   onPressOutside: () => void;
+  /** Tab stays inside it, for one that holds a form. */
+  trap?: boolean;
+  className?: string;
   children: ReactNode;
 }
 
-function Box({ id, label, anchor, side, align, onEscape, onPressOutside, children }: BoxProps) {
+/** The box alone, for a component that opens one itself: draw it in the page's body for as long as it is open. */
+export function PopoverBox({
+  id, label, anchor, opener = anchor, side, align, onEscape, onPressOutside, trap, className, children,
+}: PopoverBoxProps) {
   const box = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState<{ left: number; top: number; side: Side } | null>(null);
 
-  useLayer(true, { parts: [box], onEscape });
+  useLayer(true, { parts: [box], onEscape, trap });
 
   useLayoutEffect(() => {
     const place = () => {
@@ -95,9 +118,13 @@ function Box({ id, label, anchor, side, align, onEscape, onPressOutside, childre
       setAt(beside(anchor.current.getBoundingClientRect(), size, view, { side, align }));
     };
     place();
+    // What is in it may come later, and grow it past the window's edge.
+    const grown = new ResizeObserver(place);
+    if (box.current) grown.observe(box.current);
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, true);
     return () => {
+      grown.disconnect();
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
     };
@@ -111,7 +138,7 @@ function Box({ id, label, anchor, side, align, onEscape, onPressOutside, childre
   useLayoutEffect(() => {
     const press = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (!box.current?.contains(target) && !anchor.current?.contains(target)) onPressOutside();
+      if (!box.current?.contains(target) && !opener.current?.contains(target)) onPressOutside();
     };
     document.addEventListener('pointerdown', press, true);
     return () => document.removeEventListener('pointerdown', press, true);
@@ -121,7 +148,7 @@ function Box({ id, label, anchor, side, align, onEscape, onPressOutside, childre
     <div
       ref={box}
       id={id}
-      className="fui-popover"
+      className={cn('fui-popover', className)}
       role="dialog"
       aria-label={label}
       tabIndex={-1}

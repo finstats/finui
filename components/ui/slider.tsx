@@ -23,6 +23,10 @@ export interface SliderProps<Value extends SliderValue> {
   disabled?: boolean;
   /** Shows only the value, in a row that names the slider already; a screen reader still hears the name. */
   hideLabel?: boolean;
+  /** Leaves out the value, where it is written beside the slider already. */
+  hideValue?: boolean;
+  /** What the two thumbs are called, for a screen reader: "From" and "To". */
+  thumbNames?: [from: string, to: string];
 }
 
 const percent = (part: number) => `${part * 100}%`;
@@ -30,6 +34,7 @@ const percent = (part: number) => `${part * 100}%`;
 /** A number picked along a track, or a stretch of it between two thumbs, by dragging, pressing the track, or the keys. */
 export function Slider<Value extends SliderValue = number>({
   label, value, defaultValue, onChange, min = 0, max = 100, step = 1, format = String, marks = [], disabled = false, hideLabel = false,
+  hideValue = false, thumbNames = bothEnds(label),
 }: SliderProps<Value>) {
   const scale = { min, max, step };
   const track = useRef<HTMLDivElement>(null);
@@ -80,10 +85,12 @@ export function Slider<Value extends SliderValue = number>({
 
   return (
     <div className={cn('fui-slider', disabled && 'is-disabled')}>
-      <div className="fui-slider__head">
-        {!hideLabel && <span className="fui-slider__label">{label}</span>}
-        <output className="fui-slider__value">{values.map((each) => format(each)).join(' – ')}</output>
-      </div>
+      {!(hideLabel && hideValue) && (
+        <div className="fui-slider__head">
+          {!hideLabel && <span className="fui-slider__label">{label}</span>}
+          {!hideValue && <output className="fui-slider__value">{values.map((each) => format(each)).join(' – ')}</output>}
+        </div>
+      )}
       <div ref={track} className="fui-slider__track" {...drag}>
         <span className="fui-slider__fill" style={{ left: percent(from), width: percent(to - from) }} />
         {values.map((each, i) => (
@@ -93,7 +100,7 @@ export function Slider<Value extends SliderValue = number>({
             className="fui-slider__thumb"
             role="slider"
             tabIndex={disabled ? -1 : 0}
-            aria-label={two ? nameOf(i, label) : label}
+            aria-label={two ? thumbNames[i] : label}
             aria-valuemin={min}
             aria-valuemax={max}
             aria-valuenow={each}
@@ -114,5 +121,7 @@ export function Slider<Value extends SliderValue = number>({
 }
 
 /** Two thumbs are told apart by which end they hold. */
-const nameOf = (thumb: number, label: string) =>
-  thumb === 0 ? say('slider.lowest', `${label}, lowest`, { label }) : say('slider.highest', `${label}, highest`, { label });
+const bothEnds = (label: string): [string, string] => [
+  say('slider.lowest', `${label}, lowest`, { label }),
+  say('slider.highest', `${label}, highest`, { label }),
+];

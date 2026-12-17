@@ -3,7 +3,8 @@
 // Pure, so a test reads it without a page.
 
 export type Side = 'bottom' | 'top' | 'right' | 'left';
-export type Align = 'start' | 'center' | 'end';
+/** 'fit' is the start, or the end when the box has room only that way. */
+export type Align = 'start' | 'center' | 'end' | 'fit';
 
 export interface Size {
   w: number;
@@ -42,11 +43,15 @@ export function beside(
   };
   const at = fits[side] || !fits[OPPOSITE[side]] ? side : OPPOSITE[side];
 
+  const inside = (place: number, length: number, room: number) => Math.max(margin, Math.min(room - length - margin, place));
+  // With room on neither side it covers what it belongs to: better that than a button of its own off the screen.
+  const along = (length: number, room: number) => (fits[at] ? start[at] : inside(start[at], length, room));
   const across = (from: number, to: number, length: number, room: number) => {
-    const lined = { start: from, center: from + (to - from - length) / 2, end: to - length }[align];
-    return Math.round(Math.max(margin, Math.min(room - length - margin, lined)));
+    const end = to - length;
+    const fit = from + length > room - margin && end >= margin ? end : from;
+    return Math.round(inside({ start: from, center: from + (to - from - length) / 2, end, fit }[align], length, room));
   };
   return at === 'bottom' || at === 'top'
-    ? { left: across(anchor.left, anchor.right, size.w, view.w), top: start[at], side: at }
-    : { left: start[at], top: across(anchor.top, anchor.bottom, size.h, view.h), side: at };
+    ? { left: across(anchor.left, anchor.right, size.w, view.w), top: along(size.h, view.h), side: at }
+    : { left: along(size.w, view.w), top: across(anchor.top, anchor.bottom, size.h, view.h), side: at };
 }

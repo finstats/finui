@@ -7,4 +7,5 @@
 }
 .fui-segmented__option:hover { color: var(--text); }
 .fui-segmented__option[aria-checked="true"], .fui-segmented__option[aria-current="page"] { background: var(--hover); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+.fui-segmented__option--icon { display: inline-flex; align-items: center; gap: 6px; }
 .fui-segmented--sm .fui-segmented__option { padding: 2px 9px; min-height: 22px; font-size: 12px; }

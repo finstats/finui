@@ -18,7 +18,7 @@ export const meta: Meta = {
   a11y: 'role="radiogroup" with role="radio" buttons and aria-checked; only the checked one is in the tab order; arrow keys move and choose.',
   props: {
     Segmented: {
-      options: '[{ value, label, title }]',
+      options: '[{ value, label, title, icon, opens }]. One with opens is pressed to open something to choose in, instead of being chosen; an arrow only stops at it',
       value: 'The value chosen',
       onChange: '(value) => …, when another is chosen',
       defaultValue: 'The one chosen to begin with, for a control that holds its own state',

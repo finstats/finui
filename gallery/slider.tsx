@@ -24,6 +24,8 @@ export const meta: Meta = {
       marks: 'Values named under the track',
       disabled: 'Shown, not to be moved',
       hideLabel: 'Only the value shows, in a row that names it already',
+      hideValue: 'Leaves out the value, where it is written beside the slider already',
+      thumbNames: "What the two thumbs are called: ['From', 'To']",
     },
   },
   playground: {

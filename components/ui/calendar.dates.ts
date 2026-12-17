@@ -24,6 +24,9 @@ export function today(): string {
 
 export const addDays = (key: string, n: number): string => toKey(new Date(toDate(key).getTime() + n * DAY));
 
+/** How many days `to` is after `from`. */
+export const daysBetween = (from: string, to: string): number => (toDate(to).getTime() - toDate(from).getTime()) / DAY;
+
 /** The same day `n` months on, or the month's last when it has no such day (31 January → 28 February). */
 export function addMonths(key: string, n: number): string {
   const date = toDate(key);
@@ -39,8 +42,8 @@ export const monthOf = (key: string): string => `${key.slice(0, 7)}-01`;
 /** How many days into its week a day is. */
 const intoWeek = (key: string, weekStart: number) => (toDate(key).getUTCDay() - weekStart + 7) % 7;
 
-/** The month a day is in, as whole weeks of seven; `weekStart` 1 is Monday, 0 Sunday. */
-export function weeks(key: string, weekStart = 1): { key: string; inMonth: boolean }[][] {
+/** The month a day is in, as whole weeks of seven, no fewer than `atLeast`; `weekStart` 1 is Monday, 0 Sunday. */
+export function weeks(key: string, weekStart = 1, atLeast = 0): { key: string; inMonth: boolean }[][] {
   const first = monthOf(key);
   const inMonth = (day: string) => monthOf(day) === first;
   const rows = [];
@@ -49,7 +52,7 @@ export function weeks(key: string, weekStart = 1): { key: string; inMonth: boole
     const week = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(start, i));
     rows.push(week.map((key) => ({ key, inMonth: inMonth(key) })));
     start = addDays(start, 7);
-  } while (inMonth(start));
+  } while (inMonth(start) || rows.length < atLeast);
   return rows;
 }
 
@@ -70,6 +73,23 @@ export function move(day: string, key: string, weekStart = 1, shift = false): st
 
 /** A day between `min` and `max`, either of which may be left out. */
 export const allowed = (key: string, { min, max }: Limits = {}): boolean => (!min || key >= min) && (!max || key <= max);
+
+/** The day itself, or the first or the last there is when it is outside them. */
+export function within(key: string, { min, max }: Limits): string {
+  if (min && key < min) return min;
+  return max && key > max ? max : key;
+}
+
+/** The first of the `months` side by side that show `day`: `first` still, when they do already, or no further from it than
+ *  that takes. The last of them is never past the month of `max`. */
+export function showing(first: string, day: string, months = 1, { max }: Limits = {}): string {
+  const month = monthOf(day);
+  let to = first;
+  if (month < first) to = month;
+  else if (month > addMonths(first, months - 1)) to = addMonths(month, 1 - months);
+  const latest = max && addMonths(monthOf(max), 1 - months);
+  return latest && to > latest ? latest : to;
+}
 
 const PICK: { [M in Mode]: (value: Picked[M] | null, key: string, limit: number) => Picked[M] } = {
   single: (_, key) => key,

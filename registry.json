@@ -14,6 +14,7 @@
     "lib/store.ts",
     "lib/use-controlled.ts",
     "lib/use-hosted-search.ts",
+    "lib/use-media.ts",
     "lib/use-outside.ts",
     "lib/use-overlay.ts"
   ],
@@ -1175,6 +1176,7 @@
       "files": [
         "components/ui/date-picker.tsx",
         "components/ui/date-picker.plan.ts",
+        "components/ui/date-picker.words.ts",
         "components/ui/date-picker.css"
       ],
       "tokens": [
@@ -1212,6 +1214,36 @@
         "--text-strong"
       ],
       "requires": []
+    },
+    {
+      "name": "date-range",
+      "category": "pattern",
+      "files": [
+        "components/ui/date-range.tsx",
+        "components/ui/date-range.plan.ts",
+        "components/ui/date-range.css"
+      ],
+      "tokens": [
+        "--bg-2",
+        "--border",
+        "--border-soft",
+        "--density",
+        "--mono",
+        "--radius",
+        "--text-faint",
+        "--text-muted"
+      ],
+      "requires": [
+        "icon",
+        "button",
+        "field",
+        "segmented",
+        "calendar",
+        "sheet",
+        "slider",
+        "date-picker",
+        "popover"
+      ]
     },
     {
       "name": "dropdown-menu",

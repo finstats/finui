@@ -1,10 +1,10 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { locale, say } from '../../lib/i18n';
 import { useControlled } from '../../lib/use-controlled';
 import { useOutside } from '../../lib/use-outside';
 import { Calendar } from './calendar';
-import { allowed } from './calendar.dates';
-import { parseDay } from './date-picker.plan';
+import { readDay } from './date-picker.plan';
+import { exampleDay, sayWrong, useDayWriters } from './date-picker.words';
 import { InlineError } from './field';
 import { Icon } from './icon';
 
@@ -43,8 +43,8 @@ export function DatePicker({
   const [draft, setDraft] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const write = useWriters(locale());
-  const example = write.short('2026-10-05');
+  const write = useDayWriters(locale());
+  const example = exampleDay(write);
   const written = day ? (format ?? write.short)(day) : '';
   const chosen = day ? write.full(day) : say('date_picker.none', 'No day chosen yet.');
 
@@ -65,9 +65,8 @@ export function DatePicker({
     if (draft === written) return keep();
     if (!draft.trim()) return set(null);
 
-    const typed = parse?.(draft) ?? parseDay(draft, write.months);
-    if (!typed) setError(say('date_picker.not_a_day', `That is not a day. Try ${example} or 2026-10-05.`, { example }));
-    else if (!allowed(typed, { min, max })) setError(say('date_picker.outside', 'That day is outside what can be chosen.'));
+    const { day: typed, wrong } = readDay(draft, { parse, months: write.months, min, max });
+    if (wrong) setError(sayWrong(wrong, write));
     else set(typed);
   }
 
@@ -143,21 +142,4 @@ function limits(from: string | null | undefined, to: string | null | undefined):
   if (from) return say('date_picker.from', `From ${from}.`, { from });
   if (to) return say('date_picker.until', `Until ${to}.`, { to });
   return null;
-}
-
-/** How a language writes a day, in full and short, and its twelve months, whole and short, to read a typed one by. */
-function useWriters(language: string) {
-  return useMemo(() => {
-    const writer = (options: Intl.DateTimeFormatOptions) => {
-      const format = new Intl.DateTimeFormat(language, { ...options, timeZone: 'UTC' });
-      return (day: string) => format.format(new Date(`${day}T12:00:00Z`));
-    };
-    const forms = [writer({ month: 'long' }), writer({ month: 'short' })];
-    const inEachMonth = Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, '0')}-15`);
-    return {
-      full: writer({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
-      short: writer({ day: 'numeric', month: 'short', year: 'numeric' }),
-      months: inEachMonth.map((day) => forms.map((write) => write(day))),
-    };
-  }, [language]);
 }

@@ -1,6 +1,9 @@
 /* FinUI: calendar. A month of day buttons: today ringed, what is picked filled, a range's days between washed, a dot on a
    marked day, days of the months around it faint. */
 .fui-calendar { display: grid; gap: 8px; min-width: 0; max-width: 340px; }
+.fui-calendar--two { grid-template-columns: 1fr 1fr; gap: 24px; max-width: 704px; }
+.fui-calendar__month { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.fui-calendar--two .is-outside { height: calc(var(--density) * 36px); }
 .fui-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .fui-calendar__caption { font-family: var(--font-heading); font-weight: var(--heading-weight); color: var(--text-strong); }
 .fui-calendar__nav { display: grid; place-items: center; width: calc(var(--density) * 30px); height: calc(var(--density) * 30px); padding: 0;
