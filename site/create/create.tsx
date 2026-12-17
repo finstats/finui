@@ -14,7 +14,7 @@ import { Tooltip } from '@/components/ui/tooltip';
 import { cn } from '@/lib/cn';
 import { coloursOf, decode, encode, overlay, styleChoice, styleOf, type Axis, type Choice } from '@/create/preset';
 import blocksCss from '@/blocks/blocks.css?source';
-import { located, PRESETS } from '../presets';
+import { located, PRESETS, underHeadings } from '../presets';
 import { PreviewFrame } from '../preview-frame';
 import { SiteBar } from '../site-bar';
 import { useTheme, type Scheme } from '../theme';
@@ -32,15 +32,7 @@ const DEFAULTS: Choice = axes.map(() => 0);
 const VIEWS = [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'both', label: 'Both' }] as const;
 type View = (typeof VIEWS)[number]['value'];
 
-interface Group { name: string; members: { axis: Axis; at: number }[] }
-
-/** The axes in their order, under the headings they are grouped by, each with its place in a choice. An axis added since
- *  (they are only ever appended) opens its heading again further down. */
-const GROUPS = axes.reduce<Group[]>((groups, axis, at) => {
-  if (groups.at(-1)?.name !== axis.group) groups.push({ name: axis.group, members: [] });
-  groups.at(-1)!.members.push({ axis, at });
-  return groups;
-}, []);
+const GROUPS = underHeadings(axes);
 
 const STYLES = styles.map((style) => {
   const choice = styleChoice(PRESETS, style);
