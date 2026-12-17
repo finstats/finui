@@ -26,7 +26,6 @@
 .fui-stat-tile__delta.fui-stat-tile__delta--up .icon { color: var(--good); }
 .fui-stat-tile__delta.fui-stat-tile__delta--down .icon { color: var(--serious); }
 .fui-stat-tile__delta.fui-stat-tile__delta--flat .icon { color: var(--text-faint); }
-.fui-stat-tile .fui-skeleton { margin: 3px 0; }
 /* ------------------------------------------------------------ v0.2: insights, library make-up, server */
 .fui-stat-tile__grid--quiet .fui-stat-tile { background: transparent; padding: 10px 14px 9px; }
 .fui-stat-tile__grid--quiet .fui-stat-tile__value { font-size: 20px; color: var(--text); }

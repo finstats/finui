@@ -2,12 +2,17 @@
 // only when loading is slow (dataView waits 150 ms) and then stays long enough to read as deliberate.
 
 import { h } from '../../core.js';
+import { statTile } from '../stat-tile/stat-tile.js';
 
 export const sk = {
   line: (w = '60%', hgt = 12) => h('span', { class: 'fui-skeleton', style: { width: w, height: hgt + 'px' } }),
   block: (hgt = 120) => h('div', { class: 'fui-skeleton fui-skeleton--block', style: { height: hgt + 'px' } }),
-  tiles: (n = 4) => h('div', { class: 'fui-stat-tile__grid' }, Array.from({ length: n }, () =>
-    h('div', { class: 'fui-stat-tile' }, sk.line('45%', 11), sk.line('60%', 26), sk.line('35%', 10)))),
+  // Each tile is the tile it becomes, a bar where each text will be, so the row keeps its height when the numbers come.
+  // `cls` is the class the real grid has; `hint: false` when its tiles have no line under the number.
+  tiles: (n = 4, { cls, hint = true } = {}) => h('div', { class: ['fui-stat-tile__grid', cls] }, Array.from({ length: n }, () => {
+    const tile = statTile({ label: sk.line('45%', 10), value: sk.line('110px', 20), hint: sk.line('80px', 9) });
+    return hint ? tile : h('div', { class: 'fui-stat-tile' }, h('div', { class: 'fui-stat-tile__label' }, sk.line('45%', 10)), h('div', { class: 'fui-stat-tile__value' }, sk.line('110px', 20)));
+  })),
   rows: (n = 5) => h('div', { class: 'fui-skeleton__rows' }, Array.from({ length: Math.min(n, 5) }, () =>
     h('div', { class: 'fui-skeleton__row' }, h('span', { class: 'fui-skeleton fui-skeleton--thumb' }), h('div', { class: 'fui-skeleton__lines' }, sk.line('55%'), sk.line('30%', 10))))),
   tableRows: (n = 5) => h('div', { class: 'fui-skeleton__rows' }, Array.from({ length: Math.min(n, 5) }, () =>
@@ -24,7 +29,7 @@ export const meta = {
   variants: ['line', 'block', 'rows', 'table rows', 'tiles', 'card with a block', 'card with rows'],
   states: ['breathes; holds still with reduced motion'],
   a11y: 'Decorative: the view around it says it is loading where that matters.',
-  props: { 'sk.line(width, height)': 'a line of text', 'sk.block(height)': 'a chart or a picture', 'sk.rows(n)': 'a list', 'sk.tableRows(n)': 'a table', 'sk.tiles(n)': 'a row of tiles', 'sk.cardBlock(height, title)': 'a card', 'sk.cardRows(n)': 'a card with a list' },
+  props: { 'sk.line(width, height)': 'a line of text', 'sk.block(height)': 'a chart or a picture', 'sk.rows(n)': 'a list', 'sk.tableRows(n)': 'a table', 'sk.tiles(n, { cls, hint })': 'a row of tiles, in the grid the real ones will have (cls: "fui-stat-tile__grid--three"); hint: false for tiles without a line under the number', 'sk.cardBlock(height, title)': 'a card', 'sk.cardRows(n)': 'a card with a list' },
   playground: {
     controls: [
       { key: 'shape', label: 'Shape', choices: [['lines', 'Lines'], ['rows', 'A list'], ['table', 'A table'], ['tiles', 'Tiles'], ['card', 'A card']] },

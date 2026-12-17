@@ -1,6 +1,7 @@
 /* FinUI: skeleton. Moved from app.css; the same rules under FinUI's names. */
 .fui-card--flush .fui-skeleton__rows { margin: 8px 16px 12px; }
-.fui-skeleton { display: inline-block; border-radius: var(--radius-sm); background: var(--skeleton); animation: fui-skeleton-pulse 1.6s ease-in-out infinite; }
+/* A bar standing in for a text sits in the middle of that text's line, which keeps its height when the text comes. */
+.fui-skeleton { display: inline-block; vertical-align: middle; border-radius: var(--radius-sm); background: var(--skeleton); animation: fui-skeleton-pulse 1.6s ease-in-out infinite; }
 .fui-skeleton--block { display: block; width: 100%; border-radius: var(--radius-control); }
 .fui-skeleton__rows { display: flex; flex-direction: column; gap: 14px; }
 .fui-skeleton__row { display: flex; align-items: center; gap: 12px; }
