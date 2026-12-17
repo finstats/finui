@@ -82,7 +82,7 @@ export function Create() {
         <PageHeader
           className="create-top"
           title="FinUI create"
-          sub="Choose how FinUI looks, watch it change, then take it home with one command."
+          sub="Choose how FinUI looks, watch it change, then take it home with one command: React components in TypeScript, yours to change."
           right={
             <div className="create-tools">
               <Segmented label="Preview in" size="sm" options={[...VIEWS]} value={view} onChange={setView} />

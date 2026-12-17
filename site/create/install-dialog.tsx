@@ -58,7 +58,7 @@ function Terminal({ code }: { code: string }) {
   return (
     <>
       <p className="muted">
-        Copies FinUI into ./finui: the components as TypeScript, the tokens with this preset’s values after their own, the base
+        Copies FinUI into ./finui: the components as React in TypeScript (.tsx), the tokens with this preset’s values after their own, the base
         styles, the fonts and the licence. Nothing but curl and sh; FinUI is source you own, so change anything after.
       </p>
       <CodeLine text={installLine(code)} />
