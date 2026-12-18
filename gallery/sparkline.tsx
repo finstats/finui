@@ -10,11 +10,11 @@ export const meta: Meta = {
   avoid: 'Anything to read a value from (line-chart). Several series (it is one line).',
   variants: ['with a wash', 'a line alone', 'wider'],
   states: [],
-  a11y: 'role="img" named by its label ("Plays each week, rising from 12 to 34"); the number it sits beside carries the value.',
+  a11y: 'role="img" named by its label ("Plays each week, rising from 12 to 34"); without one it is decoration, aria-hidden, and the number it sits beside carries the value.',
   props: {
     Sparkline: {
       values: 'The measure, oldest first',
-      label: 'The shape in words, for those who cannot see it',
+      label: 'The shape in words, for those who cannot see it; without it the line is decoration beside its number',
       'width, height': 'In px, 96 × 28 unless given',
       area: 'The wash under the line, on unless false',
     },
