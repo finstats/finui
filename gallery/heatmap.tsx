@@ -24,6 +24,7 @@ export const meta: Meta = {
     Heatmap: {
       title: 'What the chart shows',
       sub: 'A line under the title',
+      label: 'Its name for a screen reader when the title is shown elsewhere (a card’s)',
       'rows, cols': 'Their names',
       values: 'number[][]: values[row][col]',
       format: '(value) => string: how a value is written (1,284 · 12.9K without it)',

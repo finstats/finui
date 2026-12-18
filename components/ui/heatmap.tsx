@@ -12,6 +12,8 @@ export interface HeatmapProps {
   title?: string;
   /** A line under the title. */
   sub?: string;
+  /** Its name for a screen reader when its title is shown elsewhere (a card's). */
+  label?: string;
   rows: readonly string[];
   cols: readonly string[];
   /** One list a row, one value a column. */
@@ -34,7 +36,7 @@ const HEADER = 16;
 const GAP = 2;
 
 /** How busy each moment was, as a grid. */
-export function Heatmap({ title, sub, rows, cols, values, format = compact, every, fill, rowHeight = 20, read: readCell }: HeatmapProps) {
+export function Heatmap({ title, sub, label, rows, cols, values, format = compact, every, fill, rowHeight = 20, read: readCell }: HeatmapProps) {
   const [box, width] = useWidth<HTMLDivElement>();
   const svg = useRef<SVGSVGElement>(null);
 
@@ -56,7 +58,7 @@ export function Heatmap({ title, sub, rows, cols, values, format = compact, ever
   const colAt = (x: number) => Math.floor((x - left) / (cellW + GAP));
   const rowAt = (y: number) => Math.floor((y - top) / (cellH + GAP));
 
-  const name = title || say('heatmap.name', 'A heatmap');
+  const name = title || label || say('heatmap.name', 'A heatmap');
   const { active, target } = useMarks({
     count: rows.length * cols.length,
     across: cols.length,
