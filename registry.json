@@ -431,7 +431,12 @@
       ],
       "tokens": [
         "--accent-hi",
+        "--crit-wash",
+        "--critical",
         "--radius-pill",
+        "--text-faint",
+        "--warn-wash",
+        "--warning",
         "--wash-2"
       ],
       "requires": []
@@ -444,6 +449,7 @@
         "components/ui/poster.css"
       ],
       "tokens": [
+        "--accent",
         "--bg-sunken",
         "--border-soft",
         "--placeholder",
@@ -1571,6 +1577,26 @@
       ]
     },
     {
+      "name": "stacked-bar",
+      "category": "chart",
+      "files": [
+        "components/ui/stacked-bar.tsx",
+        "components/ui/stacked-bar.css"
+      ],
+      "tokens": [
+        "--border-soft",
+        "--ease",
+        "--mono",
+        "--radius-sm",
+        "--text",
+        "--text-faint"
+      ],
+      "requires": [
+        "tooltip",
+        "chart"
+      ]
+    },
+    {
       "name": "donut-chart",
       "category": "chart",
       "files": [
@@ -1597,6 +1623,7 @@
         "--text-faint"
       ],
       "requires": [
+        "tooltip",
         "chart"
       ]
     },
@@ -1608,8 +1635,8 @@
         "components/ui/sparkline.css"
       ],
       "tokens": [
-        "--accent",
         "--bg-2",
+        "--peak",
         "--spark",
         "--text-muted"
       ],

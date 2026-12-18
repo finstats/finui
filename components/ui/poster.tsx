@@ -11,15 +11,17 @@ export interface PosterProps extends HTMLAttributes<HTMLSpanElement> {
   size?: 'xs' | 'sm' | 'md' | 'np' | 'lg' | 'grid';
   /** A 16:9 picture. */
   still?: boolean;
+  /** Ringed in the accent while the link, button or other focusable around it is pointed at or focused. */
+  ring?: boolean;
 }
 
 /** A title's picture, or its initials. It is decoration: the title's name is written beside it. */
-export function Poster({ src, name, size, still, className, ...props }: PosterProps) {
+export function Poster({ src, name, size, still, ring, className, ...props }: PosterProps) {
   return (
     <span
       aria-hidden="true"
       {...props}
-      className={cn('fui-poster', size && `fui-poster--${size}`, still && 'fui-poster--still', className)}
+      className={cn('fui-poster', size && `fui-poster--${size}`, still && 'fui-poster--still', ring && 'fui-poster--ring', className)}
     >
       <Picture src={src} fallback={<span className="fui-poster__fallback">{initials(name)}</span>} />
     </span>

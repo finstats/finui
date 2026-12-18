@@ -79,7 +79,7 @@ export function TipRows({ title, rows, total }: TipRowsProps) {
 function TipLine({ value, label, color }: TipRow) {
   return (
     <div className="fui-tooltip__row">
-      <span className="fui-tooltip__key" style={color ? { background: color } : undefined} />
+      {color && <span className="fui-tooltip__key" style={{ background: color }} />}
       <strong>{value}</strong>
       <span>{label}</span>
     </div>

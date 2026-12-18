@@ -1,0 +1,19 @@
+/* FinUI: stacked-bar. One bar of parts parted by a hairline of the ground, its ends rounded; under it a key of rows: the
+   colour, the name, the figure and the share. */
+.fui-stacked-bar { display: grid; gap: 12px; min-width: 0; }
+.fui-stacked-bar__bar { display: flex; gap: 2px; height: 14px; min-width: 0; }
+.fui-stacked-bar__part { min-width: 3px; transition: filter var(--ease); }
+.fui-stacked-bar__part:first-child { border-start-start-radius: var(--radius-sm); border-end-start-radius: var(--radius-sm); }
+.fui-stacked-bar__part:last-child { border-start-end-radius: var(--radius-sm); border-end-end-radius: var(--radius-sm); }
+.fui-stacked-bar__part:hover, .fui-stacked-bar__part:focus-visible { filter: brightness(1.18); }
+.fui-stacked-bar--sm .fui-stacked-bar__bar { height: 8px; }
+.fui-stacked-bar__key { display: grid; margin: 0; padding: 0; list-style: none; font-size: 12.5px; }
+.fui-stacked-bar__key li { display: grid; grid-template-columns: 10px 1fr auto 56px; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+.fui-stacked-bar__key li:last-child { border-bottom: 0; padding-bottom: 0; }
+.fui-stacked-bar__swatch { width: 10px; height: 10px; border-radius: 2px; }
+.fui-stacked-bar__name, .fui-stacked-bar__value { color: var(--text); }
+.fui-stacked-bar__value, .fui-stacked-bar__share { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.fui-stacked-bar__share { color: var(--text-faint); text-align: right; }
+
+/* The gallery's bar, at a card's width. */
+.fui-stacked-bar__demo { width: min(100%, 440px); }

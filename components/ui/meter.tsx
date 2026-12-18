@@ -12,10 +12,16 @@ export interface MeterProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
   indeterminate?: boolean;
   /** Its name for a screen reader. Without one the bar is decoration beside the number it illustrates. */
   label?: string;
+  /** Nearly full, or full: the bar in the status colour, its track washed in the same hue. */
+  tone?: 'warning' | 'critical';
+  /** Held where it is: the bar goes quiet. */
+  paused?: boolean;
+  /** Nudged once a second, as a play is: it glides over that second rather than jumping. */
+  live?: boolean;
 }
 
 /** How far along something is, or how full, as a thin bar. */
-export function Meter({ value = 0, wide, block, indeterminate, label, className, ...props }: MeterProps) {
+export function Meter({ value = 0, wide, block, indeterminate, label, tone, paused, live, className, ...props }: MeterProps) {
   const percent = Math.max(0, Math.min(1, Number(value) || 0)) * 100;
   const range = label && !indeterminate && {
     'aria-valuemin': 0,
@@ -33,7 +39,10 @@ export function Meter({ value = 0, wide, block, indeterminate, label, className,
         'fui-meter',
         wide && 'fui-meter--wide',
         block && 'fui-meter--block',
+        tone && `fui-meter--${tone}`,
+        live && 'fui-meter--live',
         indeterminate && 'is-indeterminate',
+        paused && 'is-paused',
         className,
       )}
     >

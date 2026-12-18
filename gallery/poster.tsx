@@ -15,6 +15,7 @@ export const meta: Meta = {
       name: 'Gives the initials',
       size: "'xs' | 'sm' | 'md' | 'np' | 'lg' | 'grid'",
       still: 'A 16:9 picture',
+      ring: 'Ringed in the accent while the link, button or other focusable around it is pointed at or focused',
     },
   },
   playground: {

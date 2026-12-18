@@ -50,6 +50,7 @@ export const meta: Meta = {
       heading: '(row) => the one cell of a row across the whole table (a group’s name), or null',
       footer: 'The rows of a <tfoot>',
       'dense, hover': 'Tighter rows; rows that light up under the pointer',
+      wrapHeads: 'Headers of two words may take two lines: many columns in little room',
       unstyled: 'Only className, none of FinUI’s look',
       scrollClassName: 'On the box it scrolls in',
       '...props': 'Everything a <table> takes: className, id, aria-label',

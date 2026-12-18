@@ -5,8 +5,19 @@
 .fui-meter.is-indeterminate .fui-meter__fill { animation: fui-meter-slide 1.4s ease-in-out infinite; }
 @keyframes fui-meter-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
 .fui-meter--block { display: block; width: 100%; height: 6px; }
-/* Indeterminate, the bar sweeps; with reduced motion it holds still. */
-@media (prefers-reduced-motion: reduce) { .fui-meter.is-indeterminate .fui-meter__fill { animation: none; } }
+/* A tone: the bar in the status colour over a wash of the same hue. */
+.fui-meter--warning { background: var(--warn-wash); }
+.fui-meter--warning .fui-meter__fill { background: var(--warning); }
+.fui-meter--critical { background: var(--crit-wash); }
+.fui-meter--critical .fui-meter__fill { background: var(--critical); }
+.fui-meter.is-paused .fui-meter__fill { background: var(--text-faint); }
+/* Nudged once a second: gliding over that second makes it read as continuous. */
+.fui-meter--live .fui-meter__fill { transition: width 1s linear; }
+/* Indeterminate, the bar sweeps; live, it glides; with reduced motion both hold still. */
+@media (prefers-reduced-motion: reduce) {
+  .fui-meter.is-indeterminate .fui-meter__fill { animation: none; }
+  .fui-meter--live .fui-meter__fill { transition: none; }
+}
 
 /* The gallery's examples. */
 .fui-meter__demo { display: inline-flex; align-items: center; gap: 8px; }
