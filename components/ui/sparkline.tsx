@@ -1,5 +1,5 @@
 // FinUI: sparkline. A measure's recent shape, small enough to sit beside its number: a 2 px line in the quiet colour, a
-// wash under it, and the last value as a dot in the accent. No axis and no tooltip: the number beside it is the value.
+// wash under it, and the last value as a dot in its peak colour. No axis and no tooltip: the number beside it is the value.
 
 import { linear, linePath, round2, type Point } from './chart.plan';
 

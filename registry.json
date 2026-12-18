@@ -1615,8 +1615,8 @@
         "components/ui/sparkline.css"
       ],
       "tokens": [
-        "--accent",
         "--bg-2",
+        "--peak",
         "--spark",
         "--text-muted"
       ],
