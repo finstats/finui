@@ -1577,6 +1577,26 @@
       ]
     },
     {
+      "name": "stacked-bar",
+      "category": "chart",
+      "files": [
+        "components/ui/stacked-bar.tsx",
+        "components/ui/stacked-bar.css"
+      ],
+      "tokens": [
+        "--border-soft",
+        "--ease",
+        "--mono",
+        "--radius-sm",
+        "--text",
+        "--text-faint"
+      ],
+      "requires": [
+        "tooltip",
+        "chart"
+      ]
+    },
+    {
       "name": "donut-chart",
       "category": "chart",
       "files": [
