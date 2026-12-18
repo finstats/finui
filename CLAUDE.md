@@ -3,7 +3,8 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 FinUI is FinStats' component library (`github.com/finstats/finui`). How it is developed (the rule checker, the tests,
-test-first) is in `qa/CLAUDE.md`, beside the suite it describes.
+test-first) is in `qa/CLAUDE.md`, beside the suite it describes: `qa/` is a link (ignored here) to the `finui/` folder of the
+public QA repository (`github.com/finstats/qa`, cloned beside FinUI as `../qa`; `../qa/link.sh` makes the link).
 
 FinStats is built with this repository as a Rust package (`Cargo.toml`, `rust/`), by commit: a change is pushed here first,
 and then FinStats' `Cargo.toml` names the new commit. The package holds what a server serves (the stylesheets,

@@ -2,7 +2,7 @@ node_modules/
 .DS_Store
 _site/
 icons/
-/qa/
+/qa
 target/
 Cargo.lock
 
