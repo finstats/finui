@@ -205,11 +205,13 @@ export interface Marks {
   /** The mark under the pointer, or a number that is none. */
   indexAt: (event: PointerEvent<HTMLElement>) => number;
   read: (index: number) => Reading;
+  /** A grid this many marks across: up and down move a row, and it is read from its first mark. */
+  across?: number;
 }
 
 /** Marks along a plot that a pointer and the arrow keys move a tooltip between. `target` goes on the plot's HTML box,
  *  which becomes one tab stop named by `label`; `active` is the mark being read, −1 for none. */
-export function useMarks({ count, label, indexAt, read }: Marks) {
+export function useMarks({ count, label, indexAt, read, across }: Marks) {
   const [at, setAt] = useState(-1);
   const reading = useRef(false);
   const active = at < count ? at : -1;
@@ -242,8 +244,15 @@ export function useMarks({ count, label, indexAt, read }: Marks) {
     },
     onPointerLeave: leave,
     onBlur: leave,
-    onFocus: () => show(active < 0 ? count - 1 : active),
+    onFocus: () => show(active >= 0 ? active : across ? 0 : count - 1),
     onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+      const down = across ? { ArrowDown: across, ArrowUp: -across }[event.key] : undefined;
+      if (down !== undefined) {
+        // A row up or down, and nowhere past the first row or the last.
+        event.preventDefault();
+        if (active + down >= 0 && active + down < count) show(active + down);
+        return;
+      }
       const next = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: count - 1 }[event.key];
       if (next === undefined) return;
       event.preventDefault();

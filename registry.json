@@ -1603,6 +1603,7 @@
         "--text-faint"
       ],
       "requires": [
+        "tooltip",
         "chart"
       ]
     },

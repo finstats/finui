@@ -17,9 +17,9 @@ export const meta: Meta = {
   purpose: 'Shows how busy each moment was as a grid of cells, from quiet to busy in steps of one colour.',
   use: 'When people watch: the hours of each weekday; a year of days. Each step is one of the --heat tokens, so a preset reaches them; the key says less and more.',
   avoid: 'Exact amounts to compare (bar-chart). A diverging measure, above and below a middle (that needs two hues).',
-  variants: ['hours of the week', 'with every column named', 'sparse'],
+  variants: ['hours of the week', 'filling the width', 'with every column named', 'sparse'],
   states: ['a cell pointed at or arrowed to (ringed)'],
-  a11y: 'A figure named by its title; the grid is one tab stop whose arrows move a tooltip from cell to cell; the table holds every value.',
+  a11y: 'A figure named by its title; the grid is one tab stop whose arrows move a tooltip from cell to cell, up and down a row too; the table holds every value.',
   props: {
     Heatmap: {
       title: 'What the chart shows',
@@ -28,14 +28,18 @@ export const meta: Meta = {
       values: 'number[][]: values[row][col]',
       format: '(value) => string: how a value is written (1,284 · 12.9K without it)',
       every: 'Name every nth column; as many as there is room for without it',
+      fill: 'Spread across the whole width: cells as wide as the room shares out, the columns named under them',
+      rowHeight: 'How tall a row is when it fills the width (20)',
+      read: '(row, col) => ({ title, rows: [{ value, label, color? }] }): what a cell’s tooltip says instead of its value',
     },
   },
   playground: {
     controls: [
       { key: 'busy', label: 'A busy week', on: true },
       { key: 'every', label: 'Every hour named' },
+      { key: 'fill', label: 'Fill the width' },
     ],
-    render: ({ busy: isBusy, every }) => (
+    render: ({ busy: isBusy, every, fill }) => (
       <div className="fui-heatmap__demo">
         <Heatmap
           title="When people watch"
@@ -43,7 +47,8 @@ export const meta: Meta = {
           rows={DAYS}
           cols={HOURS}
           values={DAYS.map((_, day) => HOURS.map((__, hour) => (isBusy ? busy(day, hour) : sparse(day, hour))))}
-          every={every ? 1 : undefined}
+          every={every ? 1 : fill ? 3 : undefined}
+          fill={fill}
         />
       </div>
     ),
