@@ -10,10 +10,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   paused?: boolean;
   /** A count beside a heading. */
   count?: boolean;
+  /** The dot in a colour of one's own, such as a series' (`var(--series-2)`): the badge is then the key of a chart. */
+  dotColor?: string;
 }
 
 /** A small label beside something: a state, or a count. It says; it is never pressed. */
-export function Badge({ dot, live, paused, count, className, children, ...props }: BadgeProps) {
+export function Badge({ dot, live, paused, count, dotColor, className, children, ...props }: BadgeProps) {
   return (
     <span
       {...props}
@@ -24,7 +26,7 @@ export function Badge({ dot, live, paused, count, className, children, ...props 
         className,
       )}
     >
-      {(dot || live || paused) && <span className="fui-badge__dot" />}
+      {(dot || live || paused) && <span className="fui-badge__dot" style={dotColor ? { background: dotColor } : undefined} />}
       {children}
     </span>
   );

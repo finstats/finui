@@ -14,11 +14,13 @@
 .fui-data-table--hover tbody tr { transition: background var(--ease); }
 .fui-data-table--hover tbody tr:hover { background: color-mix(in srgb, var(--tint) 2.5%, transparent); }
 .fui-data-table--dense th, .fui-data-table--dense td { padding: 5px 8px; font-size: 12.5px; }
+/* Many columns in little room: a header of two words takes two lines rather than push the table out of its card. */
+.fui-data-table--wrap-heads thead th { white-space: normal; }
 /* ---- sortable headers + quick row filter (tables.js) */
 .fui-data-table__sort { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; margin: -3px -5px; padding: 3px 5px; border: 0; border-radius: var(--radius-sm); background: none;
   color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; white-space: inherit; cursor: pointer; transition: color var(--ease), background var(--ease); }
 .fui-data-table__sort:hover { color: var(--text); background: var(--hover); }
-th.r .fui-data-table__sort { flex-direction: row-reverse; }
+th.r .fui-data-table__sort { flex-direction: row-reverse; text-align: right; }
 .fui-data-table__sort-icon { flex: none; opacity: .28; transition: opacity var(--ease), transform var(--ease); }
 .fui-data-table__sort:hover .fui-data-table__sort-icon, .fui-data-table__sort:focus-visible .fui-data-table__sort-icon { opacity: .7; }
 th.is-sorted .fui-data-table__sort { color: var(--text); }

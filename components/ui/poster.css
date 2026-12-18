@@ -18,6 +18,7 @@
 @media (max-width: 420px) {
   .fui-poster--np { width: 56px; }
 }
+:is(a, button, [tabindex]):is(:hover, :focus-visible) .fui-poster--ring { outline: 2px solid var(--accent); outline-offset: 1px; }
 .fui-poster--placeholder { display: grid; place-items: center; background: var(--bg-sunken); color: var(--text-faint); border: 1px solid var(--border-soft); }
 
 /* The gallery's examples. */

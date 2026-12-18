@@ -14,7 +14,7 @@ export const meta: Meta = {
   states: ['live respects prefers-reduced-motion'],
   a11y: 'Plain text with an icon hidden from screen readers; the words carry the meaning in every tone.',
   props: {
-    Badge: { dot: 'A dot before the words', live: 'Happening now: the dot breathes', paused: 'Held', count: 'A count beside a heading' },
+    Badge: { dot: 'A dot before the words', live: 'Happening now: the dot breathes', paused: 'Held', count: 'A count beside a heading', dotColor: 'The dot in a colour of one’s own (var(--series-2)): the key of a chart beside it' },
     Status: {
       tone: "'good' | 'warning' | 'critical' | 'info'",
       icon: 'Another icon than the tone’s own',

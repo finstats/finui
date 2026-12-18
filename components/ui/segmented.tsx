@@ -1,4 +1,4 @@
-import { useImperativeHandle, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
+import { useImperativeHandle, useLayoutEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { arrowStep } from '../../lib/arrow-step';
 import { cn } from '../../lib/cn';
 import { useControlled } from '../../lib/use-controlled';
@@ -113,3 +113,30 @@ const opening = ({ onOpen, open, id }: SegmentedOpening, onStop: (here: boolean)
     onOpen(event.currentTarget);
   },
 });
+
+export interface SegmentedLink {
+  href: string;
+  label: ReactNode;
+  /** The page one is on. */
+  current?: boolean;
+}
+
+export interface SegmentedNavProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** Their name for a screen reader. */
+  label: string;
+  links: readonly SegmentedLink[];
+  size?: 'sm' | 'md';
+}
+
+/** The same row as links: each is a page of its own, and the one this is marked current. */
+export function SegmentedNav({ label, links, size = 'md', className, ...props }: SegmentedNavProps) {
+  return (
+    <nav {...props} className={cn('fui-segmented', size === 'sm' && 'fui-segmented--sm', className)} aria-label={label}>
+      {links.map((link) => (
+        <a key={link.href} className="fui-segmented__option" href={link.href} aria-current={link.current ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  );
+}

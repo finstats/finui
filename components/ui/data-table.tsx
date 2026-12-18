@@ -73,6 +73,8 @@ export interface SortableTableProps<Row> extends Omit<ComponentProps<'table'>, '
   footer?: ReactNode;
   /** Tighter rows. */
   dense?: boolean;
+  /** Headers of two words may take two lines: many columns in little room. */
+  wrapHeads?: boolean;
   /** Rows light up under the pointer, as ones that can be pressed do anyway. */
   hover?: boolean;
   /** None of FinUI's look: only `className`. */
@@ -284,10 +286,10 @@ function said(node: Node): string {
 
 function Table<Row>({
   view, rows: _rows, columns: _columns, rowKey: _rowKey, pinned: _pinned, heading: _heading, server,
-  onRowClick, rowProps, footer, dense, hover = !!onRowClick, unstyled, className, ...props
+  onRowClick, rowProps, footer, dense, wrapHeads, hover = !!onRowClick, unstyled, className, ...props
 }: SortableTableProps<Row> & { view: TableView<Row> }) {
   const { body, columns, lines, hidden, sorted, press } = view;
-  const look = !unstyled && cn('fui-data-table', dense && 'fui-data-table--dense', hover && 'fui-data-table--hover');
+  const look = !unstyled && cn('fui-data-table', dense && 'fui-data-table--dense', wrapHeads && 'fui-data-table--wrap-heads', hover && 'fui-data-table--hover');
 
   return (
     <table {...props} className={cn(look, className) || undefined}>
